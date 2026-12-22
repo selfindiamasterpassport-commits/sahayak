@@ -40,3 +40,12 @@ test('static PWA files are copied next to the built page', () => {
     assert.ok(existsSync(path.join(root, 'docs', f)), `missing docs/${f}`);
   }
 });
+
+test('built page inlines self-hosted fonts so it works offline', () => {
+  const html = readFileSync(htmlPath, 'utf8');
+  assert.match(html, /@font-face\s*\{[^}]*font-family:\s*"?Fraunces"?/);
+  assert.match(html, /@font-face\s*\{[^}]*font-family:\s*"Public Sans"/);
+  assert.ok(html.includes('data:font/woff2;base64,'), 'fonts should be inlined as data URIs');
+  assert.equal(/cdn\.jsdelivr\.net|fonts\.googleapis\.com|fonts\.gstatic\.com/.test(html), false);
+  assert.equal(/\{\{[^}]+\}\}/.test(html), false);
+});

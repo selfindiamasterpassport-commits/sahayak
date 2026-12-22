@@ -2,8 +2,8 @@
 
 **Find the Indian welfare schemes you qualify for — with the exact reasons why.**
 
-[![Live demo](https://img.shields.io/badge/demo-GitHub%20Pages-1f6b4a)](https://selfindiamasterpassport-commits.github.io/sahayak/)
-[![Tests: 29 passing](https://img.shields.io/badge/tests-29%20passing-1f6b4a)](#tests)
+[![Live demo](https://img.shields.io/badge/demo-GitHub%20Pages-175c3e)](https://selfindiamasterpassport-commits.github.io/sahayak/)
+[![Tests: 30 passing](https://img.shields.io/badge/tests-30%20passing-175c3e)](#tests)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Millions of people miss out on welfare schemes simply because nobody told them they qualify. Sahayak asks a few plain questions and shows every central scheme that fits, the exact conditions you meet, the conditions still missing, and the documents to carry. It runs fully in your browser, works offline, and ships in **English and Hindi**.
@@ -58,11 +58,13 @@ node src/cli.js --json examples/profile.json
 # List schemes
 node src/cli.js --list
 
-# Tests (builds first, then 29 tests)
+# Tests (builds first, then 30 tests)
 npm test
 ```
 
-The built app is `docs/index.html` — a single file with no external scripts or stylesheets. It works from `file://` too, and is what GitHub Pages serves.
+The built app is `docs/index.html` — a single file with no external scripts or stylesheets. Even the two UI fonts (Fraunces and Public Sans, self-hosted in `src/web/fonts/`) are inlined as data URIs by the build. It works from `file://` too, and is what GitHub Pages serves.
+
+The visual direction is a **civic ledger**: paper tones, ink rules, numbered entries, a rubber-stamp verdict, and a print-first plan. Design context and principles live in `.better-web-ui.md`.
 
 ## How it works
 
@@ -73,8 +75,8 @@ data/documents.json   bilingual document catalog
 src/engine.js         pure rule engine: simple rules + any/all groups, bilingual explanations
 src/cli.js            terminal questionnaire / file matcher / --json
 src/server.js         tiny static server for docs/ + JSON API (POST /api/match)
-src/build.js          inlines engine + app + data into docs/index.html
-src/web/              template, styles, app logic, PWA manifest, service worker, icon
+src/build.js          inlines engine + app + data + fonts into docs/index.html
+src/web/              template, styles, app logic, fonts, PWA manifest, service worker, icon
 test/                 engine tests, data-integrity tests, build tests
 docs/                 generated GitHub Pages site
 ```

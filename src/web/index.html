@@ -5,57 +5,82 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sahayak — Find welfare schemes you qualify for</title>
 <meta name="description" content="Sahayak helps you find Indian welfare schemes you qualify for, with the exact conditions you meet. Works offline. Free and private.">
-<meta name="theme-color" content="#1f6b4a">
+<meta name="theme-color" content="#175c3e">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="manifest" href="./manifest.webmanifest">
 <style>{{STYLES}}</style>
 </head>
 <body>
-<a class="skip-link" href="#form">Skip to questions</a>
+<a class="skip-link" id="skipLink" href="#form">Skip to questions</a>
 
-<header class="topbar">
-  <div class="page topbar-inner">
-    <div class="brand">
-      <svg class="logo" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
-        <rect width="512" height="512" rx="112" fill="#1f6b4a"/>
-        <circle cx="256" cy="200" r="70" fill="#f4c35a"/>
-        <path d="M92 322c54-34 109-50 164-50s110 16 164 50v58c-54-34-109-50-164-50s-110 16-164 50z" fill="#ffffff"/>
-        <path d="M256 272c-26 22-40 46-40 72h80c0-26-14-50-40-72z" fill="#e2efe8"/>
+<header class="masthead" id="top">
+  <div class="page masthead-inner">
+    <a class="brand" href="#top" aria-label="Sahayak">
+      <svg class="logo" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <rect width="64" height="64" rx="7" fill="#175c3e"/>
+        <circle cx="32" cy="32" r="25.5" fill="#f5efe2"/>
+        <circle cx="32" cy="32" r="21.5" fill="none" stroke="#175c3e" stroke-width="1" stroke-dasharray="1.5 2.6"/>
+        <path d="M32 13.5c4.8 5.6 6 10.6 0 15.2-6-4.6-4.8-9.6 0-15.2z" fill="#c97b12"/>
+        <path d="M32 19.3c2.4 3.2 2.7 5.6 0 7.9-2.7-2.3-2.4-4.7 0-7.9z" fill="#f1c35f"/>
+        <path d="M16 33.6c4.6 8 11 11.4 16 11.4s11.4-3.4 16-11.4c-4.1 2.2-9.1 3.3-16 3.3s-11.9-1.1-16-3.3z" fill="#16241c"/>
+        <path d="M23 47.6h18" stroke="#16241c" stroke-width="2.2" stroke-linecap="round"/>
       </svg>
-      <div>
-        <h1>Sahayak</h1>
-        <p class="tagline" id="tagline"></p>
+      <span class="brand-words">
+        <span class="brand-name">Sahayak <span class="brand-hi" lang="hi">सहायक</span></span>
+        <span class="brand-tag" id="tagline"></span>
+      </span>
+    </a>
+    <nav class="masthead-tools" id="mainTools" aria-label="Actions">
+      <a class="counter" id="countChip" href="#results" hidden></a>
+      <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
+        <button type="button" id="langEn" lang="en" aria-label="English" aria-pressed="true"><span class="lang-full">English</span><span class="lang-abbr" aria-hidden="true">EN</span></button>
+        <button type="button" id="langHi" lang="hi" aria-label="हिंदी" aria-pressed="false"><span class="lang-full">हिंदी</span><span class="lang-abbr" aria-hidden="true">हिं</span></button>
       </div>
-    </div>
-    <div class="top-actions">
-      <a class="count-chip" id="countChip" href="#results" hidden></a>
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button type="button" id="langEn" lang="en" aria-pressed="true">English</button>
-        <button type="button" id="langHi" lang="hi" aria-pressed="false">हिंदी</button>
-      </div>
-      <button type="button" id="printBtn" class="btn btn-ghost"></button>
-      <button type="button" id="shareBtn" class="btn btn-ghost"></button>
-    </div>
+      <button type="button" id="printBtn" class="btn btn-ghost" aria-label="Print plan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
+        <span class="btn-label" id="printLabel"></span>
+      </button>
+      <button type="button" id="shareBtn" class="btn btn-ghost" aria-label="Copy link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11.5 4.4"/><path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07l1.3-1.3"/></svg>
+        <span class="btn-label" id="shareLabel"></span>
+      </button>
+    </nav>
   </div>
 </header>
 
-<main class="page">
-  <p class="intro" id="intro"></p>
+<main class="page" id="main">
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-copy">
+      <p class="kicker" id="kicker"></p>
+      <h1 id="heroTitle"></h1>
+      <p class="lede" id="intro"></p>
+    </div>
+    <aside class="hero-card" aria-labelledby="stepsTitle">
+      <p class="card-label" id="stepsTitle"></p>
+      <ol class="steps" id="steps"></ol>
+      <p class="facts" id="facts"></p>
+    </aside>
+  </section>
+
   <div class="layout">
-    <section class="form-col" aria-label="Questions">
+    <section class="form-col" id="formCol" aria-label="Questions">
       <form id="form" novalidate></form>
       <div class="form-foot">
         <p class="privacy" id="privacy"></p>
-        <button type="button" id="resetBtn" class="btn btn-link"></button>
+        <button type="button" id="resetBtn" class="btn-link"></button>
       </div>
     </section>
     <section id="results" class="results-col" aria-live="polite" aria-atomic="false" tabindex="-1"></section>
   </div>
+
   <footer class="site-footer">
+    <p class="footer-mark" aria-hidden="true">सहायक — Sahayak</p>
     <p id="footerNote"></p>
     <p id="footerCredit"></p>
   </footer>
 </main>
+
+<a id="mobileBar" class="mobile-bar" href="#results" hidden></a>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
