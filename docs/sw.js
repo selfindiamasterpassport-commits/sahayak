@@ -1,4 +1,4 @@
-const CACHE = 'sahayak-v4';
+const CACHE = 'sahayak-v5';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', (event) => {

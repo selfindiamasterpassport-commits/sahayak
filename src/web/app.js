@@ -13,41 +13,63 @@ const DOC_BY_ID = Object.fromEntries(DOCUMENTS.map((d) => [d.id, d]));
 
 const REPO_URL = 'https://github.com/selfindiamasterpassport-commits/sahayak';
 const LANG_KEY = 'sahayak-lang';
+const PROGRESS_KEY = 'sahayak-progress';
+const ADVANCE_MS = 200;
 
 const STR = {
   en: {
     title: 'Sahayak — Find welfare schemes you qualify for',
     tagline: 'Welfare scheme finder for India',
-    skipLink: 'Skip to questions',
+    skipLink: 'Skip to content',
     actionsAria: 'Actions',
     langAria: 'Language',
-    questionsAria: 'Questions',
     kicker: 'Welfare scheme finder · Central government schemes',
     heroTitle: 'Find the welfare schemes <span class="hl">meant for you</span>',
-    intro: 'Answer what you know — results update as you type. Nothing leaves your device. Each match shows the exact conditions you meet.',
+    intro: 'A short survey, one question at a time. At the end you get a full report of every scheme you qualify for — with the exact reasons why, what to carry, and where to apply.',
     stepsTitle: 'How this works',
     steps: [
-      'Answer a few plain questions about your household.',
-      'Instantly see every scheme you qualify for, and why.',
-      'Take the document list to the office or your nearest CSC.',
+      'Answer {n} short questions — one at a time.',
+      'Skip anything you are not sure about. You can go back and change any answer.',
+      'At the end, get a full report of schemes, benefits and documents to carry.',
     ],
     facts: ['Works offline', 'Free · no sign-up', 'Nothing leaves your device'],
-    print: 'Print plan',
-    share: 'Copy link',
-    reset: 'Clear all answers',
-    privacy: 'Private by design: your answers stay in this browser, or in a link you choose to share.',
-    skip: '— skip —',
+    start: 'Start the survey',
+    startNote: (n) => `${n} short questions · about 3 minutes · nothing leaves your device`,
+    surveyPrivacy: 'Private by design: your answers stay in this browser and nothing is sent to a server. You can clear them at any time.',
+    print: 'Print report',
+    share: 'Copy share link',
+    editAnswers: 'Change answers',
+    startOver: 'Start over',
+    back: '← Back',
+    backToReport: '← Report',
+    skip: 'Not sure — skip',
+    skipLast: 'Not sure — skip to report',
+    next: 'Next →',
+    seeReport: 'See my report →',
+    qOf: (i, n) => `Question ${i} of ${n}`,
+    partOf: (i, n, title) => `Part ${i} of ${n} · ${title}`,
+    followupKicker: 'Follow-up · skipped questions',
+    surveyProgress: 'Survey progress',
+    progressAria: (q, total, done, skipped) => `Question ${q} of ${total}: ${done} answered, ${skipped} skipped`,
+    reportEyebrow: 'Scheme report',
+    reportTitle: 'Your scheme report',
+    reportSub: (done, total, skipped) => (skipped === 0 ? `All ${total} questions answered.` : `${done} of ${total} questions answered · ${skipped} skipped.`),
     yes: 'Yes',
     no: 'No',
-    sheetCount: (done, total) => `${done} of ${total} answered`,
-    emptyTitle: 'Your matches will appear here',
-    emptyBody: 'Fill in a few answers to see schemes you qualify for. Every match shows the conditions you meet, what is still missing, and the documents you will need.',
-    verdictEyebrow: 'Findings so far',
+    invalidAge: 'Enter an age between 0 and 120.',
+    invalidIncome: 'Enter an amount of 0 or more.',
+    invalidNumber: 'Enter a number.',
+    unitYears: 'years',
+    verdictEyebrow: 'The verdict',
     verdictTitle: (n) => (n === 1 ? 'scheme you qualify for' : 'schemes you qualify for'),
     verdictMetaPossible: (p) => (p === 1 ? '1 more scheme may fit once you answer a missing fact.' : `${p} more schemes may fit once you answer a few missing facts.`),
     verdictMetaSettled: 'You have answered enough to settle every scheme.',
     verdictMetaNone: 'No scheme matches the answers so far. Open the ruled-out list below to see why.',
     tallyAria: (e, p, r, total) => `All ${total} schemes checked: ${e} eligible, ${p} possible, ${r} ruled out`,
+    followupTag: 'Not settled yet',
+    followupTitle: (p) => (p === 1 ? '1 more scheme could still match' : `${p} more schemes could still match`),
+    followupBody: (n) => (n === 1 ? 'One skipped question is all that is missing. Answer it to confirm.' : `${n} skipped questions are all that is missing. Answer them to confirm.`),
+    followupBtn: (n) => (n === 1 ? 'Answer 1 pending question' : `Answer ${n} pending questions`),
     eligibleHeading: 'Schemes you qualify for',
     possibleHeading: 'Possibly eligible — a few answers missing',
     summarySub: (e, t) => `${e} ${e === 1 ? 'scheme' : 'schemes'} out of ${t} in the database`,
@@ -66,10 +88,6 @@ const STR = {
     documentsHeading: 'Documents to carry',
     documentsHint: 'Tick what you already have. Carry the rest to the office or your nearest Common Service Centre (CSC).',
     docCount: (c, t) => `${c} of ${t} ticked`,
-    quickTitle: 'Answer these to confirm more schemes',
-    quickTag: 'Quick confirm',
-    quickCount: (n) => `helps with ${n} pending ${n === 1 ? 'scheme' : 'schemes'}`,
-    answerAbove: 'Answer above ↑',
     ruledOut: 'Show ruled-out schemes',
     ruledHint: 'Open',
     didNotMatch: 'Did not match',
@@ -78,7 +96,8 @@ const STR = {
     eligibleWord: 'eligible',
     possibleWord: 'possible',
     ruledWord: 'ruled out',
-    noEligibleYet: 'No scheme matches all conditions yet. Add a few more answers or check the ruled-out list below.',
+    noEligibleYet: 'No scheme matches all your answers yet. Answer the pending questions above or check the ruled-out list below.',
+    noEligiblePending: 'No scheme matches all your answers yet. Answer the pending questions above to settle the rest.',
     printSub: (date, e) => `Prepared ${date} · ${e} eligible ${e === 1 ? 'scheme' : 'schemes'} · Offline helper — confirm on official portals`,
     disclaimer: 'Sahayak is an independent, offline-first helper. Scheme rules are simplified eligibility proxies and may change; always confirm on the official portal before applying.',
     footerCredit: 'Found a bug or an outdated rule? Open an issue on {link}.',
@@ -86,36 +105,56 @@ const STR = {
   hi: {
     title: 'सहायक — वह कल्याणकारी योजनाएँ खोजें जिनके आप पात्र हैं',
     tagline: 'भारत के लिए कल्याण योजना खोजक',
-    skipLink: 'सीधे प्रश्नों पर जाएँ',
+    skipLink: 'मुख्य भाग पर जाएँ',
     actionsAria: 'क्रियाएँ',
     langAria: 'भाषा',
-    questionsAria: 'प्रश्न',
     kicker: 'कल्याण योजना खोजक · भारत सरकार की योजनाएँ',
     heroTitle: 'अपने लिए बनी <span class="hl">कल्याणकारी योजनाएँ</span> खोजें',
-    intro: 'जो जानते हैं वह भरें — परिणाम तुरंत अपडेट होते हैं। आपकी जानकारी आपके डिवाइस से बाहर नहीं जाती। हर मिलान में वे शर्तें दिखती हैं जो आप पूरी करते हैं।',
+    intro: 'एक-एक करके पूछे गए छोटे सवालों का सर्वे। अंत में आपको उन सभी योजनाओं की पूरी रिपोर्ट मिलती है जिनके आप पात्र हैं — साथ में सही कारण, ज़रूरी दस्तावेज़ और आवेदन कहाँ करें।',
     stepsTitle: 'यह कैसे काम करता है',
     steps: [
-      'परिवार के बारे में कुछ आसान सवालों के जवाब दें।',
-      'तुरंत देखें कि आप किन योजनाओं के पात्र हैं और क्यों।',
-      'दस्तावेज़ों की सूची लेकर कार्यालय या नज़दीकी CSC जाएँ।',
+      '{n} छोटे प्रश्नों के उत्तर दें — एक बार में एक।',
+      'जिसका उत्तर न पता हो उसे छोड़ें। आप पीछे जाकर कोई भी उत्तर बदल सकते हैं।',
+      'अंत में योजनाओं, लाभ और साथ ले जाने वाले दस्तावेज़ों की पूरी रिपोर्ट पाएँ।',
     ],
     facts: ['ऑफ़लाइन चलता है', 'मुफ़्त · कोई साइन-अप नहीं', 'जानकारी डिवाइस से बाहर नहीं जाती'],
-    print: 'योजना प्रिंट करें',
-    share: 'लिंक कॉपी करें',
-    reset: 'सभी उत्तर मिटाएँ',
-    privacy: 'निजी डिज़ाइन: आपके उत्तर इसी ब्राउज़र में रहते हैं, या उस लिंक में जिसे आप साझा करें।',
-    skip: '— छोड़ें —',
+    start: 'सर्वे शुरू करें',
+    startNote: (n) => `${n} छोटे प्रश्न · लगभग 3 मिनट · जानकारी डिवाइस से बाहर नहीं जाती`,
+    surveyPrivacy: 'निजी डिज़ाइन: आपके उत्तर इसी ब्राउज़र में रहते हैं और किसी सर्वर पर नहीं भेजे जाते। आप इन्हें कभी भी मिटा सकते हैं।',
+    print: 'रिपोर्ट प्रिंट करें',
+    share: 'शेयर लिंक कॉपी करें',
+    editAnswers: 'उत्तर बदलें',
+    startOver: 'फिर से शुरू करें',
+    back: '← पीछे',
+    backToReport: '← रिपोर्ट',
+    skip: 'पता नहीं — छोड़ें',
+    skipLast: 'पता नहीं — रिपोर्ट देखें',
+    next: 'आगे →',
+    seeReport: 'मेरी रिपोर्ट देखें →',
+    qOf: (i, n) => `प्रश्न ${i} / ${n}`,
+    partOf: (i, n, title) => `भाग ${i}/${n} · ${title}`,
+    followupKicker: 'आगे के प्रश्न · छूटे हुए प्रश्न',
+    surveyProgress: 'सर्वे की प्रगति',
+    progressAria: (q, total, done, skipped) => `प्रश्न ${q}/${total}: ${done} भरे, ${skipped} छोड़े`,
+    reportEyebrow: 'योजना रिपोर्ट',
+    reportTitle: 'आपकी योजना रिपोर्ट',
+    reportSub: (done, total, skipped) => (skipped === 0 ? `सभी ${total} प्रश्नों के उत्तर दिए गए।` : `${total} में से ${done} प्रश्नों के उत्तर · ${skipped} छोड़े गए।`),
     yes: 'हाँ',
     no: 'नहीं',
-    sheetCount: (done, total) => `${total} में से ${done} भरे`,
-    emptyTitle: 'आपके लिए मिलने वाली योजनाएँ यहाँ दिखेंगी',
-    emptyBody: 'पात्र योजनाएँ देखने के लिए कुछ उत्तर भरें। हर योजना में वे शर्तें दिखेंगी जो आप पूरी करते हैं, जो अभी अधूरी हैं, और ज़रूरी दस्तावेज़।',
-    verdictEyebrow: 'अब तक का निष्कर्ष',
+    invalidAge: '0 से 120 के बीच उम्र लिखें।',
+    invalidIncome: '0 या उससे अधिक राशि लिखें।',
+    invalidNumber: 'संख्या लिखें।',
+    unitYears: 'वर्ष',
+    verdictEyebrow: 'निष्कर्ष',
     verdictTitle: (n) => (n === 1 ? 'योजना जिसके आप पात्र हैं' : 'योजनाएँ जिनके आप पात्र हैं'),
     verdictMetaPossible: (p) => (p === 1 ? '1 और योजना कुछ बाकी उत्तरों से मिल सकती है।' : `${p} और योजनाएँ कुछ बाकी उत्तरों से मिल सकती हैं।`),
     verdictMetaSettled: 'हर योजना के लिए पर्याप्त उत्तर मिल चुके हैं।',
     verdictMetaNone: 'अभी दिए गए उत्तरों से कोई योजना नहीं मिली। कारण नीचे रद्द सूची में देखें।',
     tallyAria: (e, p, r, total) => `${total} योजनाएँ जाँची गईं: ${e} पात्र, ${p} संभावित, ${r} रद्द`,
+    followupTag: 'अभी तय नहीं',
+    followupTitle: (p) => (p === 1 ? '1 और योजना मिल सकती है' : `${p} और योजनाएँ मिल सकती हैं`),
+    followupBody: (n) => (n === 1 ? 'केवल एक छूटा हुआ प्रश्न बाकी है। पुष्टि के लिए उसका उत्तर दें।' : `केवल ${n} छूटे हुए प्रश्न बाकी हैं। पुष्टि के लिए इनके उत्तर दें।`),
+    followupBtn: (n) => (n === 1 ? '1 बाकी प्रश्न का उत्तर दें' : `${n} बाकी प्रश्नों के उत्तर दें`),
     eligibleHeading: 'योजनाएँ जिनके आप पात्र हैं',
     possibleHeading: 'संभावित पात्र — कुछ उत्तर बाकी हैं',
     summarySub: (e, t) => `${t} में से ${e} योजनाएँ`,
@@ -134,10 +173,6 @@ const STR = {
     documentsHeading: 'साथ ले जाने वाले दस्तावेज़',
     documentsHint: 'जो आपके पास हैं उन्हें टिक करें। बाकी कार्यालय या नज़दीकी सामान्य सेवा केंद्र (CSC) ले जाएँ।',
     docCount: (c, t) => `${t} में से ${c} टिक`,
-    quickTitle: 'और योजनाएँ पक्की करने के लिए ये उत्तर दें',
-    quickTag: 'तुरंत पुष्टि',
-    quickCount: (n) => `${n} लंबित योजनाओं में मददगार`,
-    answerAbove: 'ऊपर उत्तर दें ↑',
     ruledOut: 'रद्द योजनाएँ दिखाएँ',
     ruledHint: 'खोलने के लिए दबाएँ',
     didNotMatch: 'मेल नहीं खाया',
@@ -146,18 +181,43 @@ const STR = {
     eligibleWord: 'पात्र',
     possibleWord: 'संभावित',
     ruledWord: 'रद्द',
-    noEligibleYet: 'अभी कोई योजना सभी शर्तों से नहीं मिली। कुछ और उत्तर भरें या नीचे रद्द योजनाओं की सूची देखें।',
+    noEligibleYet: 'अभी कोई योजना आपके सभी उत्तरों से नहीं मिली। ऊपर बाकी प्रश्नों के उत्तर दें या नीचे रद्द योजनाओं की सूची देखें।',
+    noEligiblePending: 'अभी कोई योजना आपके सभी उत्तरों से नहीं मिली। बाकी योजनाएँ तय करने के लिए ऊपर बाकी प्रश्नों के उत्तर दें।',
     printSub: (date, e) => `तैयार: ${date} · ${e} पात्र योजनाएँ · ऑफ़लाइन सहायक — आधिकारिक पोर्टल पर पुष्टि करें`,
     disclaimer: 'सहायक एक स्वतंत्र, ऑफ़लाइन-प्रथम सहायक है। योजना नियम सरलीकृत पात्रता अनुमान हैं और बदल सकते हैं; आवेदन से पहले आधिकारिक पोर्टल पर पुष्टि करें।',
     footerCredit: 'कोई गलती या पुराना नियम मिला? {link} पर इश्यू खोलें।',
   },
 };
 
+// Short plain-language help lines shown under specific questions.
+const HELP = {
+  age: { en: 'We only use this to check age limits for schemes.', hi: 'हम इसका उपयोग केवल योजनाओं की आयु-सीमा देखने के लिए करते हैं।' },
+  annualIncome: { en: 'A rough yearly total for the whole household is fine.', hi: 'पूरे परिवार की अनुमानित सालाना आय लिखें।' },
+  landHolding: { en: 'Count land registered in the name of anyone in the family.', hi: 'परिवार में किसी के भी नाम की कृषि भूमि गिनें।' },
+  isUnorganisedWorker: { en: 'No provident fund (PF) or ESI from an employer.', hi: 'नियोक्ता की ओर से PF या ESI नहीं मिलता।' },
+  isBpl: { en: 'Check your ration card or family register if unsure.', hi: 'पता न हो तो राशन कार्ड या परिवार रजिस्टर देखें।' },
+  hasGirlChildUnder10: { en: 'A daughter, granddaughter or any girl under 10 living in the household.', hi: 'बेटी, पोती या घर में रहने वाली 10 वर्ष से कम की कोई बालिका।' },
+  hasSevereDisability: { en: 'A UDID or disability certificate showing 80% or more.', hi: '80% या अधिक दिव्यांगता दिखाने वाला UDID या प्रमाण पत्र।' },
+  hasPension: { en: 'Any existing pension from the government or an employer.', hi: 'सरकार या नियोक्ता से मिल रही कोई भी पेंशन।' },
+};
+
+const PLACEHOLDER = {
+  age: { en: 'e.g. 34', hi: 'जैसे 34' },
+  annualIncome: { en: 'e.g. 180000', hi: 'जैसे 180000' },
+};
+
 const state = {
   lang: 'en',
   answers: {},
   checkedDocs: new Set(),
+  phase: 'intro',      // 'intro' | 'survey' | 'report'
+  mode: 'full',        // 'full' | 'followup'
+  pos: 0,
+  followup: null,      // frozen queue of field names for a follow-up round
+  shared: false,       // true while showing a shared link without touching saved progress
 };
+
+let advanceTimer = null;
 
 function t() { return STR[state.lang]; }
 function tr(key) { return STR[state.lang][key]; }
@@ -176,10 +236,6 @@ function docLabel(id) {
   const d = DOC_BY_ID[id];
   if (!d) return id;
   return state.lang === 'hi' ? d.hi : d.en;
-}
-function fieldLabel(name) {
-  const q = QUESTION_BY_NAME[name];
-  return q ? q.label[state.lang] : name;
 }
 
 function formatDate(iso) {
@@ -202,17 +258,139 @@ function formatToday() {
   }
 }
 
-/* ---------------- Form ---------------- */
+/* ---------------- Saved progress ---------------- */
 
-function readControl(q, el) {
-  const raw = el.value.trim();
-  if (raw === '') return undefined;
-  if (q.type === 'bool') return raw === 'yes';
-  if (q.type === 'number') {
-    const n = Number(raw);
-    return Number.isFinite(n) ? n : undefined;
+function sanitizeAnswers(obj) {
+  const clean = {};
+  if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return clean;
+  for (const q of QUESTION_LIST) {
+    const v = obj[q.name];
+    if (v === undefined || v === null || v === '') continue;
+    if (q.type === 'bool' && typeof v === 'boolean') clean[q.name] = v;
+    else if (q.type === 'number' && typeof v === 'number' && Number.isFinite(v)) clean[q.name] = v;
+    else if (q.type === 'select' && typeof v === 'string' && q.options.some((o) => o.value === v)) clean[q.name] = v;
   }
-  return raw;
+  return clean;
+}
+
+function sanitizeQueue(list) {
+  if (!Array.isArray(list)) return [];
+  const out = [];
+  for (const name of list) {
+    if (typeof name === 'string' && QUESTION_BY_NAME[name] && !out.includes(name)) out.push(name);
+  }
+  return out;
+}
+
+function saveProgress() {
+  if (state.shared) return;
+  if (state.phase === 'intro') { clearProgress(); return; }
+  try {
+    localStorage.setItem(PROGRESS_KEY, JSON.stringify({
+      answers: state.answers,
+      phase: state.phase,
+      mode: state.mode,
+      pos: state.pos,
+      followup: state.followup,
+      checkedDocs: [...state.checkedDocs],
+    }));
+  } catch { /* storage may be unavailable on file:// */ }
+}
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(PROGRESS_KEY);
+    if (!raw) return null;
+    const obj = JSON.parse(raw);
+    if (!obj || typeof obj !== 'object') return null;
+    return {
+      answers: sanitizeAnswers(obj.answers),
+      phase: obj.phase === 'report' ? 'report' : 'survey',
+      mode: obj.mode === 'followup' ? 'followup' : 'full',
+      pos: Number.isInteger(obj.pos) && obj.pos >= 0 ? obj.pos : 0,
+      followup: sanitizeQueue(obj.followup),
+      checkedDocs: Array.isArray(obj.checkedDocs)
+        ? obj.checkedDocs.filter((id) => typeof id === 'string' && DOC_BY_ID[id])
+        : [],
+    };
+  } catch {
+    return null;
+  }
+}
+
+function clearProgress() {
+  try { localStorage.removeItem(PROGRESS_KEY); } catch { /* ignore */ }
+}
+
+/* ---------------- Survey queue ---------------- */
+
+function fullQueue() { return QUESTION_LIST.map((q) => q.name); }
+
+function followupFields() {
+  const ctx = createContext(QUESTIONS, state.lang);
+  const { possible } = findSchemes(SCHEMES, state.answers, ctx);
+  const names = [];
+  for (const r of possible) {
+    for (const f of r.missingFields) {
+      if (QUESTION_BY_NAME[f] && !names.includes(f)) names.push(f);
+    }
+  }
+  const order = QUESTION_LIST.map((q) => q.name);
+  names.sort((a, b) => order.indexOf(a) - order.indexOf(b));
+  return names;
+}
+
+function currentQueue() {
+  if (state.mode === 'followup' && state.followup && state.followup.length) return state.followup;
+  return fullQueue();
+}
+
+function sectionOf(name) {
+  for (let i = 0; i < QUESTIONS.sections.length; i++) {
+    const section = QUESTIONS.sections[i];
+    const qi = (section.questions ?? []).findIndex((q) => q.name === name);
+    if (qi >= 0) return { section, index: i, qi };
+  }
+  return null;
+}
+
+function helpFor(q) {
+  const h = HELP[q.name];
+  return h ? h[state.lang] : '';
+}
+
+/* ---------------- Survey rendering ---------------- */
+
+function renderAnswer(q, name) {
+  const answer = state.answers[name];
+  const box = $('qAnswer');
+  const help = helpFor(q);
+  if (q.type === 'number') {
+    const isAge = name === 'age';
+    const ph = PLACEHOLDER[name]?.[state.lang] ?? q.placeholder ?? '';
+    box.innerHTML = `<div class="num-field">
+      <div class="num-box">
+        ${isAge ? '' : '<span class="num-affix" aria-hidden="true">₹</span>'}
+        <input id="qInput" name="${esc(q.name)}" type="number" inputmode="numeric"
+          ${q.min !== undefined ? `min="${q.min}"` : ''}${q.max !== undefined ? ` max="${q.max}"` : ''}
+          placeholder="${esc(ph)}" value="${answer === undefined ? '' : esc(String(answer))}"
+          aria-labelledby="qTitle"${help ? ' aria-describedby="qHelp qError"' : ' aria-describedby="qError"'} autocomplete="off">
+        ${isAge ? `<span class="num-affix num-suffix">${esc(tr('unitYears'))}</span>` : ''}
+      </div>
+    </div>`;
+    return;
+  }
+  const opts = q.type === 'bool'
+    ? [{ value: 'yes', label: tr('yes') }, { value: 'no', label: tr('no') }]
+    : q.options.map((o) => ({ value: o.value, label: o.label[state.lang] }));
+  const current = answer === undefined ? null : controlValue(q, answer);
+  box.innerHTML = `<div class="options${q.type === 'bool' ? ' options-bool' : ''}" role="radiogroup" aria-labelledby="qTitle"${help ? ' aria-describedby="qHelp"' : ''}>
+    ${opts.map((o) => `<label class="opt">
+      <input type="radio" name="q_${esc(q.name)}" value="${esc(o.value)}"${current === o.value ? ' checked' : ''}>
+      <span class="opt-mark" aria-hidden="true"></span>
+      <span class="opt-text">${esc(o.label)}</span>
+    </label>`).join('')}
+  </div>`;
 }
 
 function controlValue(q, answer) {
@@ -221,111 +399,206 @@ function controlValue(q, answer) {
   return String(answer);
 }
 
-function renderField(q, number) {
-  const wrap = document.createElement('div');
-  wrap.className = 'field';
-  wrap.id = 'field_' + q.name;
-
-  const label = document.createElement('label');
-  label.htmlFor = 'q_' + q.name;
-  const no = document.createElement('span');
-  no.className = 'field-no';
-  no.setAttribute('aria-hidden', 'true');
-  no.textContent = number;
-  label.appendChild(no);
-  label.appendChild(document.createTextNode(q.label[state.lang]));
-
-  let el;
-  if (q.type === 'select' || q.type === 'bool') {
-    el = document.createElement('select');
-    const skip = document.createElement('option');
-    skip.value = '';
-    skip.textContent = tr('skip');
-    el.appendChild(skip);
-    const opts = q.type === 'bool'
-      ? [{ value: 'yes', label: tr('yes') }, { value: 'no', label: tr('no') }]
-      : q.options.map((o) => ({ value: o.value, label: o.label[state.lang] }));
-    for (const o of opts) {
-      const opt = document.createElement('option');
-      opt.value = o.value;
-      opt.textContent = o.label;
-      el.appendChild(opt);
-    }
-  } else {
-    el = document.createElement('input');
-    el.type = 'number';
-    el.inputMode = 'numeric';
-    if (q.min !== undefined) el.min = String(q.min);
-    if (q.max !== undefined) el.max = String(q.max);
-    if (q.placeholder) el.placeholder = q.placeholder;
-  }
-  el.id = 'q_' + q.name;
-  el.name = q.name;
-
-  const answer = state.answers[q.name];
-  el.value = controlValue(q, answer);
-  if (answer !== undefined) wrap.classList.add('has-answer');
-
-  wrap.appendChild(label);
-  wrap.appendChild(el);
-  return wrap;
-}
-
-function renderForm() {
-  const form = $('form');
-  form.innerHTML = '';
-  QUESTIONS.sections.forEach((section, idx) => {
-    const sheet = document.createElement('section');
-    sheet.className = 'sheet';
-    sheet.setAttribute('aria-labelledby', `sheet_title_${section.id}`);
-
-    const head = document.createElement('div');
-    head.className = 'sheet-head';
-    const no = document.createElement('span');
-    no.className = 'sheet-no';
-    no.setAttribute('aria-hidden', 'true');
-    no.textContent = pad2(idx + 1);
-    const title = document.createElement('h2');
-    title.className = 'sheet-title';
-    title.id = `sheet_title_${section.id}`;
-    title.textContent = section.title[state.lang];
-    const count = document.createElement('span');
-    count.className = 'sheet-count';
-    count.dataset.sheetCount = section.id;
-    head.appendChild(no);
-    head.appendChild(title);
-    head.appendChild(count);
-
-    const grid = document.createElement('div');
-    grid.className = 'fields';
-    section.questions.forEach((q, qi) => grid.appendChild(renderField(q, `${idx + 1}.${qi + 1}`)));
-
-    sheet.appendChild(head);
-    sheet.appendChild(grid);
-    form.appendChild(sheet);
-  });
-  updateSheetCounts();
-}
-
-function updateSheetCounts() {
-  for (const section of QUESTIONS.sections) {
-    const el = document.querySelector(`[data-sheet-count="${section.id}"]`);
-    if (!el) continue;
-    const done = section.questions.filter((q) => state.answers[q.name] !== undefined).length;
-    el.textContent = tr('sheetCount')(done, section.questions.length);
-  }
-}
-
-function syncControl(name) {
+function refreshSurveyChrome(queue) {
+  const pos = state.pos;
+  const total = queue.length;
+  const name = queue[pos];
   const q = QUESTION_BY_NAME[name];
-  const el = $('q_' + name);
-  if (!q || !el) return;
-  el.value = controlValue(q, state.answers[name]);
-  const wrap = $('field_' + name);
-  if (wrap) wrap.classList.toggle('has-answer', state.answers[name] !== undefined);
+  const answeredHere = state.answers[name] !== undefined;
+  const done = queue.filter((n) => state.answers[n] !== undefined).length;
+  const skipped = queue.slice(0, pos).filter((n) => state.answers[n] === undefined).length;
+
+  const prog = $('qProgress');
+  prog.innerHTML = queue.map((n, i) => {
+    let cls = 'qtick';
+    if (state.answers[n] !== undefined) cls += ' is-done';
+    else if (i < pos) cls += ' is-skipped';
+    if (i === pos) cls += ' is-current';
+    return `<span class="${cls}" aria-hidden="true"></span>`;
+  }).join('');
+  prog.setAttribute('aria-valuenow', String(pos + 1));
+  prog.setAttribute('aria-valuetext', tr('progressAria')(pos + 1, total, done, skipped));
+
+  const last = pos >= total - 1;
+  const input = q && q.type === 'number' ? $('qInput') : null;
+  const canNext = q && q.type === 'number' ? !!(input && input.value.trim() !== '') : answeredHere;
+  const next = $('nextBtn');
+  next.disabled = !canNext;
+  next.textContent = last ? tr('seeReport') : tr('next');
+
+  const back = $('backBtn');
+  back.disabled = pos === 0 && state.mode === 'full';
+  back.textContent = state.mode === 'followup' && pos === 0 ? tr('backToReport') : tr('back');
+
+  $('skipBtn').textContent = last ? tr('skipLast') : tr('skip');
 }
 
-/* ---------------- Results ---------------- */
+function renderSurvey() {
+  const queue = currentQueue();
+  if (state.pos < 0) state.pos = 0;
+  if (state.pos > queue.length - 1) state.pos = queue.length - 1;
+  const pos = state.pos;
+  const total = queue.length;
+  const name = queue[pos];
+  const q = QUESTION_BY_NAME[name];
+  const sec = sectionOf(name);
+
+  $('qPart').textContent = state.mode === 'followup'
+    ? tr('followupKicker')
+    : tr('partOf')(sec.index + 1, QUESTIONS.sections.length, sec.section.title[state.lang]);
+  $('qCount').textContent = tr('qOf')(pos + 1, total);
+  $('qNo').textContent = pad2(pos + 1);
+  $('qTitle').innerHTML = `<span class="sr-only">${esc(tr('qOf')(pos + 1, total))}: </span>${esc(q.label[state.lang])}`;
+
+  const help = helpFor(q);
+  $('qHelp').textContent = help;
+  $('qHelp').hidden = !help;
+  $('qError').hidden = true;
+  $('qError').textContent = '';
+
+  renderAnswer(q, name);
+  refreshSurveyChrome(queue);
+}
+
+/* ---------------- Survey navigation ---------------- */
+
+function scrollToTop() { window.scrollTo(0, 0); }
+function focusQuestion() { const el = $('qTitle'); if (el) el.focus({ preventScroll: true }); }
+function focusReport() { const el = $('reportHeading'); if (el) el.focus({ preventScroll: true }); }
+
+function clearAdvance() {
+  if (advanceTimer) { clearTimeout(advanceTimer); advanceTimer = null; }
+}
+
+function scheduleAdvance() {
+  clearAdvance();
+  advanceTimer = setTimeout(() => { advanceTimer = null; goNext(); }, ADVANCE_MS);
+}
+
+function clearHash() {
+  if (!location.hash) return;
+  try { history.replaceState(null, '', location.pathname + location.search); } catch { location.hash = ''; }
+}
+
+function showError(msg) {
+  const el = $('qError');
+  el.textContent = msg;
+  el.hidden = false;
+  const input = $('qInput');
+  if (input) input.setAttribute('aria-invalid', 'true');
+}
+
+function clearError() {
+  $('qError').hidden = true;
+  $('qError').textContent = '';
+  const input = $('qInput');
+  if (input) input.removeAttribute('aria-invalid');
+}
+
+function parseNumber(q, raw) {
+  const n = Number(raw);
+  if (raw === '' || !Number.isFinite(n)) return { error: tr('invalidNumber') };
+  if ((q.min !== undefined && n < q.min) || (q.max !== undefined && n > q.max)) {
+    return { error: tr(q.name === 'age' ? 'invalidAge' : 'invalidIncome') };
+  }
+  return { value: n };
+}
+
+function finishSurvey() {
+  clearAdvance();
+  state.mode = 'full';
+  state.followup = null;
+  state.pos = 0;
+  state.phase = 'report';
+  render();
+  scrollToTop();
+  focusReport();
+}
+
+function goNext() {
+  clearAdvance();
+  const queue = currentQueue();
+  if (!queue.length) { finishSurvey(); return; }
+  if (state.pos > queue.length - 1) state.pos = queue.length - 1;
+  const name = queue[state.pos];
+  const q = QUESTION_BY_NAME[name];
+  if (q.type === 'number') {
+    const input = $('qInput');
+    const raw = input ? input.value.trim() : '';
+    if (raw === '') return;
+    const parsed = parseNumber(q, raw);
+    if (parsed.error) { showError(parsed.error); if (input) input.focus(); return; }
+    state.answers[name] = parsed.value;
+  }
+  if (state.pos >= queue.length - 1) { finishSurvey(); return; }
+  state.pos += 1;
+  render();
+  scrollToTop();
+  focusQuestion();
+}
+
+function goBack() {
+  clearAdvance();
+  if (state.mode === 'followup' && state.pos === 0) {
+    state.mode = 'full';
+    state.followup = null;
+    state.pos = 0;
+    state.phase = 'report';
+    render();
+    scrollToTop();
+    focusReport();
+    return;
+  }
+  if (state.pos > 0) {
+    state.pos -= 1;
+    render();
+    scrollToTop();
+    focusQuestion();
+  }
+}
+
+function skipQuestion() {
+  clearAdvance();
+  const queue = currentQueue();
+  if (!queue.length) { finishSurvey(); return; }
+  const name = queue[state.pos];
+  delete state.answers[name];
+  if (state.pos >= queue.length - 1) { finishSurvey(); return; }
+  state.pos += 1;
+  render();
+  scrollToTop();
+  focusQuestion();
+}
+
+function startSurvey() {
+  clearAdvance();
+  clearHash();
+  state.shared = false;
+  state.mode = 'full';
+  state.followup = null;
+  state.pos = 0;
+  state.phase = 'survey';
+  render();
+  scrollToTop();
+  focusQuestion();
+}
+
+function startFollowup() {
+  const queue = followupFields();
+  if (!queue.length) return;
+  clearAdvance();
+  clearHash();
+  state.shared = false;
+  state.followup = queue;
+  state.mode = 'followup';
+  state.pos = 0;
+  state.phase = 'survey';
+  render();
+  scrollToTop();
+  focusQuestion();
+}
+
+/* ---------------- Report ---------------- */
 
 const CATEGORY_HI = {
   Agriculture: 'कृषि', Health: 'स्वास्थ्य', Housing: 'आवास', Savings: 'बचत', Pension: 'पेंशन',
@@ -412,51 +685,29 @@ function verdictMeta(eligibleCount, possibleCount) {
   return tr('verdictMetaNone');
 }
 
-function renderResults() {
+function renderReport() {
   const resultsEl = $('results');
-  const chip = $('countChip');
-  const mobileBar = $('mobileBar');
   const ctx = createContext(QUESTIONS, state.lang);
   const { eligible, possible, ineligible } = findSchemes(SCHEMES, state.answers, ctx);
-  const answeredCount = Object.keys(state.answers).length;
-
-  if (answeredCount === 0) {
-    chip.hidden = true;
-    mobileBar.hidden = true;
-    resultsEl.innerHTML = `<div class="empty-state">
-      <p class="empty-figure" aria-hidden="true">00<span>/${SCHEMES.length}</span></p>
-      <h2>${esc(tr('emptyTitle'))}</h2>
-      <p>${esc(tr('emptyBody'))}</p>
-    </div>`;
-    return;
-  }
-
-  chip.hidden = false;
-  chip.innerHTML = `<strong class="counter-num">${eligible.length}</strong> ${esc(tr('eligibleWord'))} · ${possible.length} ${esc(tr('possibleWord'))}`;
-
-  mobileBar.hidden = false;
-  mobileBar.innerHTML = `<b>${eligible.length}</b> ${esc(tr('eligibleWord'))} · ${possible.length} ${esc(tr('possibleWord'))} <span class="go" aria-hidden="true">→</span>`;
-
-  // Sort possible schemes by how close they are to being confirmed.
+  const answeredCount = QUESTION_LIST.filter((q) => state.answers[q.name] !== undefined).length;
+  const totalQ = QUESTION_LIST.length;
+  const skippedCount = totalQ - answeredCount;
   const sortedPossible = possible.slice().sort((a, b) => a.missingFields.length - b.missingFields.length);
-
-  // Most common missing facts across possible schemes, for quick answers.
-  const freq = new Map();
-  for (const r of possible) {
-    for (const f of new Set(r.missingFields)) freq.set(f, (freq.get(f) ?? 0) + 1);
-  }
-  const topMissing = [...freq.entries()]
-    .sort((a, b) => b[1] - a[1])
-    .slice(0, 3)
-    .filter(([f]) => QUESTION_BY_NAME[f]);
+  const pending = followupFields();
 
   let html = '';
 
-  // Print-only letterhead, then the verdict block with tally.
+  // Print-only letterhead, then the report letterhead.
   html += `<div class="print-head">
     <p class="print-brand">Sahayak · सहायक</p>
     <p class="print-sub">${esc(tr('printSub')(formatToday(), eligible.length))}</p>
   </div>`;
+
+  html += `<header class="report-head">
+    <p class="report-eyebrow">${esc(tr('reportEyebrow'))} · ${esc(formatToday())}</p>
+    <h1 class="report-title" id="reportHeading" tabindex="-1">${esc(tr('reportTitle'))}</h1>
+    <p class="report-sub">${esc(tr('reportSub')(answeredCount, totalQ, skippedCount))}</p>
+  </header>`;
 
   const ticks =
     '<span class="tick is-eligible"></span>'.repeat(eligible.length) +
@@ -479,26 +730,14 @@ function renderResults() {
     </div>
   </div>`;
 
-  if (possible.length > 0 && topMissing.length > 0) {
-    const rows = topMissing.map(([field, count]) => {
-      const q = QUESTION_BY_NAME[field];
-      let control;
-      if (q.type === 'bool') {
-        control = `<span class="yesno">
-          <button type="button" data-quick-field="${esc(field)}" data-quick-value="yes">${esc(tr('yes'))}</button>
-          <button type="button" data-quick-field="${esc(field)}" data-quick-value="no">${esc(tr('no'))}</button>
-        </span>`;
-      } else {
-        control = `<button type="button" class="jump" data-jump-field="${esc(field)}">${esc(tr('answerAbove'))}</button>`;
-      }
-      return `<div class="quick-row"><span class="q-label">${esc(q.label[state.lang])}</span>${control}<span class="quick-count">${esc(tr('quickCount')(count))}</span></div>`;
-    }).join('');
-    html += `<section class="quick" aria-labelledby="quickTitle">
-      <div class="quick-head">
-        <h3 id="quickTitle">${esc(tr('quickTitle'))}</h3>
-        <span class="quick-tag">${esc(tr('quickTag'))}</span>
+  if (possible.length > 0 && pending.length > 0) {
+    html += `<section class="followup" aria-labelledby="followupTitle">
+      <div>
+        <p class="followup-tag">${esc(tr('followupTag'))}</p>
+        <h2 id="followupTitle">${esc(tr('followupTitle')(possible.length))}</h2>
+        <p>${esc(tr('followupBody')(pending.length))}</p>
       </div>
-      ${rows}
+      <button type="button" class="btn btn-primary" data-followup>${esc(tr('followupBtn')(pending.length))} <span aria-hidden="true">→</span></button>
     </section>`;
   }
 
@@ -529,7 +768,7 @@ function renderResults() {
   if (eligible.length > 0) {
     html += `<div class="entries">${eligible.map((r, i) => eligibleEntry(r, i)).join('')}</div>`;
   } else {
-    html += `<div class="empty-state empty-inline"><p>${esc(tr('noEligibleYet'))}</p></div>`;
+    html += `<div class="empty-state empty-inline"><p>${esc(ineligible.length > 0 ? tr('noEligibleYet') : tr('noEligiblePending'))}</p></div>`;
   }
 
   if (sortedPossible.length > 0) {
@@ -553,34 +792,59 @@ function renderResults() {
   resultsEl.innerHTML = html;
 }
 
-function update() {
-  updateSheetCounts();
-  renderResults();
-}
+/* ---------------- Phases, static text, language ---------------- */
 
-/* ---------------- Static text, language ---------------- */
+function render() {
+  if (state.phase === 'survey' && state.mode === 'followup' && currentQueue().length === 0) {
+    state.mode = 'full';
+    state.followup = null;
+    state.pos = 0;
+    state.phase = 'report';
+  }
+  const phase = state.phase;
+  $('introView').hidden = phase !== 'intro';
+  $('surveyView').hidden = phase !== 'survey';
+  $('reportView').hidden = phase !== 'report';
+  const inReport = phase === 'report';
+  $('printBtn').hidden = !inReport;
+  $('shareBtn').hidden = !inReport;
+
+  if (phase === 'survey') renderSurvey();
+  else if (phase === 'report') renderReport();
+
+  saveProgress();
+}
 
 function applyStatic() {
   const s = t();
+  const n = QUESTION_LIST.length;
   document.documentElement.lang = state.lang === 'hi' ? 'hi' : 'en';
   document.title = s.title;
   $('skipLink').textContent = s.skipLink;
   $('mainTools').setAttribute('aria-label', s.actionsAria);
   $('langSwitch').setAttribute('aria-label', s.langAria);
-  $('formCol').setAttribute('aria-label', s.questionsAria);
   $('tagline').textContent = s.tagline;
   $('kicker').textContent = s.kicker;
   $('heroTitle').innerHTML = s.heroTitle;
   $('intro').textContent = s.intro;
   $('stepsTitle').textContent = s.stepsTitle;
-  $('steps').innerHTML = s.steps.map((x) => `<li>${esc(x)}</li>`).join('');
+  $('steps').innerHTML = s.steps.map((x) => `<li>${esc(x.replace('{n}', String(n)))}</li>`).join('');
   $('facts').innerHTML = s.facts.map((x) => `<span>${esc(x)}</span>`).join('');
+  $('startLabel').textContent = s.start;
+  $('startNote').textContent = s.startNote(n);
+  $('surveyPrivacy').textContent = s.surveyPrivacy;
   $('printLabel').textContent = s.print;
   $('shareLabel').textContent = s.share;
   $('printBtn').setAttribute('aria-label', s.print);
   $('shareBtn').setAttribute('aria-label', s.share);
-  $('resetBtn').textContent = s.reset;
-  $('privacy').textContent = s.privacy;
+  $('printBtn2').textContent = s.print;
+  $('shareBtn2').textContent = s.share;
+  $('editBtn').textContent = s.editAnswers;
+  $('resetBtn').textContent = s.startOver;
+  $('backBtn').textContent = s.back;
+  $('skipBtn').textContent = s.skip;
+  $('nextBtn').textContent = s.next;
+  $('qProgress').setAttribute('aria-label', s.surveyProgress);
   $('footerNote').textContent = s.disclaimer;
   $('footerCredit').innerHTML = esc(s.footerCredit).replace('{link}', `<a href="${REPO_URL}" target="_blank" rel="noopener">GitHub</a>`);
   $('langEn').setAttribute('aria-pressed', String(state.lang === 'en'));
@@ -588,11 +852,13 @@ function applyStatic() {
 }
 
 function setLang(lang) {
+  clearAdvance();
   state.lang = lang === 'hi' ? 'hi' : 'en';
   try { localStorage.setItem(LANG_KEY, state.lang); } catch { /* storage may be unavailable on file:// */ }
   applyStatic();
-  renderForm();
-  renderResults();
+  render();
+  if (state.phase === 'survey') focusQuestion();
+  else if (state.phase === 'report') focusReport();
 }
 
 /* ---------------- Share links ---------------- */
@@ -611,15 +877,7 @@ function decodeProfile(str) {
     const bytes = Uint8Array.from(bin, (c) => c.charCodeAt(0));
     const obj = JSON.parse(new TextDecoder().decode(bytes));
     if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return null;
-    const clean = {};
-    for (const q of QUESTION_LIST) {
-      const v = obj[q.name];
-      if (v === undefined || v === null || v === '') continue;
-      if (q.type === 'bool' && typeof v === 'boolean') clean[q.name] = v;
-      else if (q.type === 'number' && typeof v === 'number' && Number.isFinite(v)) clean[q.name] = v;
-      else if (q.type === 'select' && typeof v === 'string' && q.options.some((o) => o.value === v)) clean[q.name] = v;
-    }
-    return clean;
+    return sanitizeAnswers(obj);
   } catch {
     return null;
   }
@@ -647,51 +905,70 @@ async function share() {
   }
 }
 
-/* ---------------- Events and init ---------------- */
+/* ---------------- Events ---------------- */
 
-$('form').addEventListener('input', (e) => {
+$('startBtn').addEventListener('click', startSurvey);
+$('backBtn').addEventListener('click', goBack);
+$('skipBtn').addEventListener('click', skipQuestion);
+$('nextBtn').addEventListener('click', goNext);
+
+$('qAnswer').addEventListener('change', (e) => {
   const el = e.target;
-  if (!el || !el.name) return;
-  const q = QUESTION_BY_NAME[el.name];
-  if (!q) return;
-  const value = readControl(q, el);
-  if (value === undefined) delete state.answers[q.name];
-  else state.answers[q.name] = value;
-  const wrap = $('field_' + q.name);
-  if (wrap) wrap.classList.toggle('has-answer', value !== undefined);
-  update();
+  if (!el || el.type !== 'radio') return;
+  const queue = currentQueue();
+  const name = queue[state.pos];
+  const q = QUESTION_BY_NAME[name];
+  if (!q || el.name !== 'q_' + name) return;
+  state.answers[name] = q.type === 'bool' ? el.value === 'yes' : el.value;
+  $('qError').hidden = true;
+  refreshSurveyChrome(queue);
+  saveProgress();
 });
-// Some browsers fire only 'change' for select elements when picked via keyboard.
-$('form').addEventListener('change', (e) => {
-  if (e.target && e.target.tagName === 'SELECT') e.target.dispatchEvent(new Event('input', { bubbles: true }));
+
+// Choosing an option with a click, tap or Space settles it and moves on.
+// Arrow keys only fire `change`, so keyboard users can still compare options first.
+$('qAnswer').addEventListener('click', (e) => {
+  const el = e.target;
+  if (!el) return;
+  let radio = el.type === 'radio' ? el : null;
+  if (!radio && el.closest) {
+    const label = el.closest('label.opt');
+    if (label) radio = label.querySelector('input[type="radio"]');
+  }
+  if (!radio) return;
+  scheduleAdvance();
+});
+
+$('qAnswer').addEventListener('input', (e) => {
+  const el = e.target;
+  if (!el || el.id !== 'qInput') return;
+  const queue = currentQueue();
+  const name = queue[state.pos];
+  const q = QUESTION_BY_NAME[name];
+  const raw = el.value.trim();
+  $('qError').hidden = true;
+  $('qError').textContent = '';
+  el.removeAttribute('aria-invalid');
+  if (raw === '') delete state.answers[name];
+  else {
+    const parsed = parseNumber(q, raw);
+    if (parsed.error) delete state.answers[name];
+    else state.answers[name] = parsed.value;
+  }
+  refreshSurveyChrome(queue);
+  saveProgress();
+});
+
+$('surveyView').addEventListener('keydown', (e) => {
+  if (e.key !== 'Enter') return;
+  const target = e.target;
+  if (target && target.closest && target.closest('button, a')) return;
+  e.preventDefault();
+  if (!$('nextBtn').disabled) goNext();
 });
 
 $('results').addEventListener('click', (e) => {
-  const quick = e.target.closest('[data-quick-field]');
-  if (quick) {
-    const field = quick.dataset.quickField;
-    const value = quick.dataset.quickValue === 'yes';
-    if (!QUESTION_BY_NAME[field]) return;
-    state.answers[field] = value;
-    syncControl(field);
-    update();
-    return;
-  }
-  const jump = e.target.closest('[data-jump-field]');
-  if (jump) {
-    const field = jump.dataset.jumpField;
-    const el = $('q_' + field);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      el.focus({ preventScroll: true });
-      const wrap = $('field_' + field);
-      if (wrap) {
-        wrap.classList.remove('flash');
-        void wrap.offsetWidth;
-        wrap.classList.add('flash');
-      }
-    }
-  }
+  if (e.target.closest('[data-followup]')) startFollowup();
 });
 
 $('results').addEventListener('change', (e) => {
@@ -705,31 +982,71 @@ $('results').addEventListener('change', (e) => {
     const checked = $('results').querySelectorAll('input[data-doc]:checked');
     counter.textContent = tr('docCount')(checked.length, all.length);
   }
+  saveProgress();
 });
 
+$('editBtn').addEventListener('click', startSurvey);
+
 $('resetBtn').addEventListener('click', () => {
+  clearAdvance();
   state.answers = {};
   state.checkedDocs.clear();
-  try { history.replaceState(null, '', location.pathname + location.search); } catch { location.hash = ''; }
-  renderForm();
-  update();
+  state.mode = 'full';
+  state.followup = null;
+  state.pos = 0;
+  state.phase = 'intro';
+  clearHash();
+  state.shared = false;
+  render();
+  scrollToTop();
+  $('startBtn').focus({ preventScroll: true });
 });
 
 $('langEn').addEventListener('click', () => setLang('en'));
 $('langHi').addEventListener('click', () => setLang('hi'));
 $('printBtn').addEventListener('click', () => window.print());
+$('printBtn2').addEventListener('click', () => window.print());
 $('shareBtn').addEventListener('click', share);
+$('shareBtn2').addEventListener('click', share);
+
+// Ctrl+P from anywhere prints the current report, then restores the screen.
+let printRestore = null;
+window.addEventListener('beforeprint', () => {
+  if (state.phase === 'report' || printRestore) return;
+  printRestore = { phase: state.phase, mode: state.mode, pos: state.pos, followup: state.followup };
+  state.phase = 'report';
+  state.mode = 'full';
+  state.followup = null;
+  render();
+});
+window.addEventListener('afterprint', () => {
+  if (!printRestore) return;
+  const saved = printRestore;
+  printRestore = null;
+  state.phase = saved.phase;
+  state.mode = saved.mode;
+  state.pos = saved.pos;
+  state.followup = saved.followup;
+  render();
+  if (state.phase === 'survey') focusQuestion();
+});
 
 // Pasting a shared link into the same tab only changes the hash; load it too.
 window.addEventListener('hashchange', () => {
   const hash = location.hash;
   if (!hash.startsWith('#p=')) return;
   const decoded = decodeProfile(hash.slice(3));
-  if (decoded) {
-    state.answers = decoded;
-    renderForm();
-    renderResults();
-  }
+  if (!decoded) return;
+  clearAdvance();
+  state.answers = decoded;
+  state.mode = 'full';
+  state.followup = null;
+  state.pos = 0;
+  state.phase = 'report';
+  state.shared = true;
+  render();
+  scrollToTop();
+  focusReport();
 });
 
 function init() {
@@ -743,12 +1060,38 @@ function init() {
   const hash = location.hash;
   if (hash.startsWith('#p=')) {
     const decoded = decodeProfile(hash.slice(3));
-    if (decoded) state.answers = decoded;
+    if (decoded) {
+      state.answers = decoded;
+      state.phase = 'report';
+      state.shared = true;
+    }
+  }
+
+  if (!state.shared) {
+    const saved = loadProgress();
+    if (saved) {
+      state.answers = saved.answers;
+      state.checkedDocs = new Set(saved.checkedDocs);
+      if (saved.phase === 'report') {
+        state.phase = 'report';
+      } else if (saved.mode === 'followup' && saved.followup.length) {
+        state.mode = 'followup';
+        state.followup = saved.followup;
+        state.pos = Math.min(saved.pos, saved.followup.length - 1);
+        state.phase = 'survey';
+      } else {
+        state.mode = 'full';
+        state.pos = Math.min(saved.pos, QUESTION_LIST.length - 1);
+        state.phase = 'survey';
+      }
+    }
   }
 
   applyStatic();
-  renderForm();
-  renderResults();
+  render();
+
+  if (state.phase === 'survey') focusQuestion();
+  else if (state.phase === 'report') focusReport();
 
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
     window.addEventListener('load', () => {

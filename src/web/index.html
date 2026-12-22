@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sahayak — Find welfare schemes you qualify for</title>
-<meta name="description" content="Sahayak helps you find Indian welfare schemes you qualify for, with the exact conditions you meet. Works offline. Free and private.">
+<meta name="description" content="Sahayak asks a few plain questions, one at a time, and gives you a full report of the Indian welfare schemes you qualify for — with the exact conditions you meet. Works offline. Free and private.">
 <meta name="theme-color" content="#175c3e">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="manifest" href="./manifest.webmanifest">
 <style>{{STYLES}}</style>
 </head>
 <body>
-<a class="skip-link" id="skipLink" href="#form">Skip to questions</a>
+<a class="skip-link" id="skipLink" href="#main">Skip to content</a>
 
 <header class="masthead" id="top">
   <div class="page masthead-inner">
@@ -31,16 +31,15 @@
       </span>
     </a>
     <nav class="masthead-tools" id="mainTools" aria-label="Actions">
-      <a class="counter" id="countChip" href="#results" hidden></a>
       <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
         <button type="button" id="langEn" lang="en" aria-label="English" aria-pressed="true"><span class="lang-full">English</span><span class="lang-abbr" aria-hidden="true">EN</span></button>
         <button type="button" id="langHi" lang="hi" aria-label="हिंदी" aria-pressed="false"><span class="lang-full">हिंदी</span><span class="lang-abbr" aria-hidden="true">हिं</span></button>
       </div>
-      <button type="button" id="printBtn" class="btn btn-ghost" aria-label="Print plan">
+      <button type="button" id="printBtn" class="btn btn-ghost" aria-label="Print report" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9V3h12v6"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8" rx="1"/></svg>
         <span class="btn-label" id="printLabel"></span>
       </button>
-      <button type="button" id="shareBtn" class="btn btn-ghost" aria-label="Copy link">
+      <button type="button" id="shareBtn" class="btn btn-ghost" aria-label="Copy share link" hidden>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 13a5 5 0 0 0 7.07 0l2.83-2.83a5 5 0 0 0-7.07-7.07L11.5 4.4"/><path d="M14 11a5 5 0 0 0-7.07 0L4.1 13.83a5 5 0 0 0 7.07 7.07l1.3-1.3"/></svg>
         <span class="btn-label" id="shareLabel"></span>
       </button>
@@ -48,12 +47,16 @@
   </div>
 </header>
 
-<main class="page" id="main">
-  <section class="hero" aria-labelledby="heroTitle">
+<main class="page" id="main" tabindex="-1">
+  <section class="hero" id="introView" aria-labelledby="heroTitle">
     <div class="hero-copy">
       <p class="kicker" id="kicker"></p>
       <h1 id="heroTitle"></h1>
       <p class="lede" id="intro"></p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary btn-lg" id="startBtn"><span id="startLabel"></span> <span class="arrow" aria-hidden="true">→</span></button>
+      </div>
+      <p class="hero-note" id="startNote"></p>
     </div>
     <aside class="hero-card" aria-labelledby="stepsTitle">
       <p class="card-label" id="stepsTitle"></p>
@@ -62,16 +65,36 @@
     </aside>
   </section>
 
-  <div class="layout">
-    <section class="form-col" id="formCol" aria-label="Questions">
-      <form id="form" novalidate></form>
-      <div class="form-foot">
-        <p class="privacy" id="privacy"></p>
-        <button type="button" id="resetBtn" class="btn-link"></button>
-      </div>
-    </section>
-    <section id="results" class="results-col" aria-live="polite" aria-atomic="false" tabindex="-1"></section>
-  </div>
+  <section class="survey" id="surveyView" hidden aria-labelledby="qTitle">
+    <div class="survey-top">
+      <p class="survey-kicker" id="qPart"></p>
+      <p class="survey-count" id="qCount"></p>
+    </div>
+    <div class="survey-progress" id="qProgress" role="progressbar" aria-valuemin="0" aria-valuemax="21" aria-valuenow="0" aria-label="Survey progress"></div>
+    <div class="survey-card">
+      <p class="q-meta" aria-hidden="true"><span class="q-no" id="qNo"></span><span class="q-meta-rule"></span></p>
+      <h1 class="q-title" id="qTitle" tabindex="-1"></h1>
+      <p class="q-help" id="qHelp" hidden></p>
+      <div class="q-answer" id="qAnswer"></div>
+      <p class="q-error" id="qError" role="alert" hidden></p>
+    </div>
+    <div class="survey-nav">
+      <button type="button" class="btn btn-quiet" id="backBtn"></button>
+      <button type="button" class="btn btn-dashed" id="skipBtn"></button>
+      <button type="button" class="btn btn-primary" id="nextBtn"></button>
+    </div>
+    <p class="privacy survey-privacy" id="surveyPrivacy"></p>
+  </section>
+
+  <section class="report" id="reportView" hidden aria-labelledby="reportHeading">
+    <div id="results"></div>
+    <div class="report-actions" id="reportActions">
+      <button type="button" class="btn btn-primary" id="printBtn2"></button>
+      <button type="button" class="btn" id="shareBtn2"></button>
+      <button type="button" class="btn btn-quiet" id="editBtn"></button>
+      <button type="button" class="btn-link" id="resetBtn"></button>
+    </div>
+  </section>
 
   <footer class="site-footer">
     <p class="footer-mark" aria-hidden="true">सहायक — Sahayak</p>
@@ -79,8 +102,6 @@
     <p id="footerCredit"></p>
   </footer>
 </main>
-
-<a id="mobileBar" class="mobile-bar" href="#results" hidden></a>
 
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 

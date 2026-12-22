@@ -6,7 +6,7 @@
 [![Tests: 30 passing](https://img.shields.io/badge/tests-30%20passing-175c3e)](#tests)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-Millions of people miss out on welfare schemes simply because nobody told them they qualify. Sahayak asks a few plain questions and shows every central scheme that fits, the exact conditions you meet, the conditions still missing, and the documents to carry. It runs fully in your browser, works offline, and ships in **English and Hindi**.
+Millions of people miss out on welfare schemes simply because nobody told them they qualify. Sahayak walks you through 21 plain questions, one at a time, then hands you a complete report of every central scheme that fits — the exact conditions you meet, the conditions still missing, and the documents to carry. It runs fully in your browser, works offline, and ships in **English and Hindi**.
 
 **Try it now:** https://selfindiamasterpassport-commits.github.io/sahayak/
 
@@ -14,9 +14,10 @@ No accounts. No tracking. No network calls. Your answers stay in your browser �
 
 ## What makes it different
 
-- **Live results, not a submit-and-pray form.** Every answer updates matches instantly; missing facts turn into "possibly eligible" with the exact gap listed.
+- **A one-question-at-a-time survey.** Every question gets its own screen with large answer cards. Yes/No and choice answers move on with a tap, number answers take one field, anything can be skipped and revisited, and progress is saved in the browser so a reload resumes where you left off.
+- **A full report at the end.** After the last question you get one printable report: a verdict tally across all 25 schemes, every scheme you qualify for with the exact rules you passed, and a collapsible list of ruled-out schemes with the reason each one failed.
+- **Follow-up questions that matter.** When a scheme is only one unanswered fact away, the report offers a short follow-up round covering just the skipped questions, then returns you to the updated report.
 - **Explainable by construction.** Every match lists the rules it passed ("Occupation: one of [Farmer]; Age: at least 18; Pays income tax: no"), and a collapsible list shows why other schemes were ruled out.
-- **Quick-confirm buttons.** Sahayak counts which unanswered questions would confirm the most pending schemes and offers one-tap Yes/No chips for them.
 - **Documents to carry.** It merges the document lists of all matching schemes into one checkable, printable list you can take to a CSC or office.
 - **Bilingual from the data up.** Questions, scheme summaries, benefits, notes, rule explanations and the UI all render in English or Hindi. Hindi is auto-selected for Hindi browsers and can be toggled in the header.
 - **Print or share.** Print a clean plan (with portal URLs) or copy a privacy-safe share link that encodes answers in the URL fragment — the fragment never reaches a server.
@@ -91,7 +92,7 @@ docs/                 generated GitHub Pages site
 
 Supported ops: `eq`, `neq`, `in`, `gte`, `lte`, `exists`. Groups: `any` (OR), `all` (AND); a scheme's `rules` array is an implicit `all`. A scheme is **eligible** when every condition passes, **possible** when nothing failed but some facts are missing, and **ineligible** otherwise — with the failing conditions kept for the ruled-out list.
 
-The engine returns missing field names too, which powers the "answer these to confirm" chips and the closeness sorting of possible schemes.
+The engine returns missing field names too, which powers the follow-up round of skipped questions and the closeness sorting of possible schemes.
 
 ## Accuracy and verification
 
