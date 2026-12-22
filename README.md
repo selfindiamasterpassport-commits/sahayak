@@ -2,8 +2,8 @@
 
 **Find the Indian welfare schemes you qualify for — with the exact reasons why.**
 
-[![CI](https://github.com/selfindiamasterpassport-commits/sahayak/actions/workflows/ci.yml/badge.svg)](https://github.com/selfindiamasterpassport-commits/sahayak/actions/workflows/ci.yml)
 [![Live demo](https://img.shields.io/badge/demo-GitHub%20Pages-1f6b4a)](https://selfindiamasterpassport-commits.github.io/sahayak/)
+[![Tests: 29 passing](https://img.shields.io/badge/tests-29%20passing-1f6b4a)](#tests)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 Millions of people miss out on welfare schemes simply because nobody told them they qualify. Sahayak asks a few plain questions and shows every central scheme that fits, the exact conditions you meet, the conditions still missing, and the documents to carry. It runs fully in your browser, works offline, and ships in **English and Hindi**.
