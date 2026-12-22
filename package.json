@@ -1,0 +1,15 @@
+{
+  "name": "sahayak",
+  "version": "2.0.0",
+  "description": "Sahayak: an offline-first, bilingual citizen benefits finder for India. Matches people to central welfare schemes using simple, transparent rules.",
+  "type": "module",
+  "bin": {
+    "sahayak": "./src/cli.js"
+  },
+  "scripts": {
+    "build": "node src/build.js",
+    "test": "node src/build.js && node --test test/engine.test.js test/data.test.js test/build.test.js",
+    "start": "node src/build.js && node src/server.js"
+  },
+  "license": "MIT"
+}

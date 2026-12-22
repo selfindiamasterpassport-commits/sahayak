@@ -1,0 +1,23 @@
+{
+  "age": 45,
+  "gender": "female",
+  "residence": "rural",
+  "socialCategory": "sc",
+  "isStudent": false,
+  "occupation": "farmer",
+  "annualIncome": 150000,
+  "landHolding": "upTo2ha",
+  "isUnorganisedWorker": true,
+  "wantsBusinessLoan": false,
+  "wantsSkillTraining": false,
+  "isIncomeTaxPayer": false,
+  "isBpl": true,
+  "hasRationCard": true,
+  "ownsPuccaHouse": false,
+  "hasGirlChildUnder10": true,
+  "isWidow": false,
+  "hasSevereDisability": false,
+  "hasBankAccount": true,
+  "hasPension": false,
+  "hasLpgConnection": false
+}

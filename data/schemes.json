@@ -1,0 +1,523 @@
+[
+  {
+    "id": "pm-kisan",
+    "name": "PM-KISAN Samman Nidhi",
+    "nameHi": "पीएम-किसान सम्मान निधि",
+    "category": "Agriculture",
+    "level": "Central",
+    "summary": "Income support to landholding farmer families, paid in three instalments a year.",
+    "summaryHi": "भूमिधारक किसान परिवारों को साल में तीन किस्तों में आय सहायता।",
+    "benefit": "Rs 6,000 per year",
+    "benefitHi": "₹6,000 प्रति वर्ष",
+    "applyUrl": "https://pmkisan.gov.in",
+    "sourceUrl": "https://pmkisan.gov.in",
+    "documents": ["aadhaar", "bank_passbook", "land_records"],
+    "rules": [
+      { "field": "occupation", "op": "in", "value": ["farmer"] },
+      { "field": "landHolding", "op": "in", "value": ["upTo2ha", "moreThan2ha"] },
+      { "field": "age", "op": "gte", "value": 18 },
+      { "field": "isIncomeTaxPayer", "op": "eq", "value": false }
+    ],
+    "note": "Simplified: institutional landholders, income-tax payers and government employees are excluded.",
+    "noteHi": "सरलीकृत: संस्थागत भूमिधारक, आयकर दाता और सरकारी कर्मचारी पात्र नहीं हैं।"
+  },
+  {
+    "id": "ayushman-bharat",
+    "name": "Ayushman Bharat PM-JAY",
+    "nameHi": "आयुष्मान भारत पीएम-जय",
+    "category": "Health",
+    "level": "Central",
+    "summary": "Health cover for eligible poor families and for all senior citizens aged 70 or above.",
+    "summaryHi": "पात्र गरीब परिवारों और 70 वर्ष या अधिक आयु के सभी वरिष्ठ नागरिकों के लिए स्वास्थ्य बीमा।",
+    "benefit": "Rs 5 lakh per family per year",
+    "benefitHi": "₹5 लाख प्रति परिवार प्रति वर्ष",
+    "applyUrl": "https://pmjay.gov.in",
+    "sourceUrl": "https://pmjay.gov.in",
+    "verifiedOn": "2026-12-22",
+    "documents": ["aadhaar", "ration_card", "income_certificate"],
+    "rules": [
+      {
+        "any": [
+          {
+            "all": [
+              { "field": "annualIncome", "op": "lte", "value": 300000 },
+              { "field": "hasRationCard", "op": "eq", "value": true }
+            ]
+          },
+          { "field": "age", "op": "gte", "value": 70 }
+        ]
+      }
+    ],
+    "note": "Simplified: family eligibility is based on SECC/state deprivation criteria; coverage for 70+ is universal.",
+    "noteHi": "सरलीकृत: परिवार की पात्रता SECC/राज्य मानदंडों पर आधारित है; 70+ के लिए कवर सार्वभौमिक है।"
+  },
+  {
+    "id": "pm-awas-gramin",
+    "name": "Pradhan Mantri Awas Yojana – Gramin",
+    "nameHi": "प्रधानमंत्री आवास योजना – ग्रामीण",
+    "category": "Housing",
+    "level": "Central",
+    "summary": "Assistance to build a pucca house for rural families without a permanent home.",
+    "summaryHi": "स्थायी मकान से वंचित ग्रामीण परिवारों के लिए पक्का घर बनाने में सहायता।",
+    "benefit": "Up to Rs 1.3 lakh assistance",
+    "benefitHi": "₹1.3 लाख तक सहायता",
+    "applyUrl": "https://pmayg.nic.in",
+    "sourceUrl": "https://pmayg.nic.in",
+    "documents": ["aadhaar", "income_certificate", "bank_passbook", "ration_card"],
+    "rules": [
+      { "field": "residence", "op": "eq", "value": "rural" },
+      { "field": "ownsPuccaHouse", "op": "eq", "value": false },
+      { "field": "annualIncome", "op": "lte", "value": 300000 }
+    ],
+    "note": "Simplified: actual selection uses SECC deprivation criteria and state verification.",
+    "noteHi": "सरलीकृत: वास्तविक चयन SECC वंचना मानदंडों और राज्य सत्यापन पर आधारित होता है।"
+  },
+  {
+    "id": "sukanya-samriddhi",
+    "name": "Sukanya Samriddhi Yojana",
+    "nameHi": "सुकन्या समृद्धि योजना",
+    "category": "Savings",
+    "level": "Central",
+    "summary": "Small savings account for a girl child with a high fixed interest rate and tax benefits.",
+    "summaryHi": "बालिका के लिए उच्च निश्चित ब्याज दर और कर लाभ वाला लघु बचत खाता।",
+    "benefit": "Deposits up to Rs 1.5 lakh/year; matures in 21 years",
+    "benefitHi": "₹1.5 लाख/वर्ष तक जमा; 21 वर्ष में परिपक्वता",
+    "applyUrl": "https://www.nsiindia.gov.in",
+    "sourceUrl": "https://www.nsiindia.gov.in",
+    "documents": ["birth_certificate", "aadhaar", "address_proof", "passport_photo"],
+    "rules": [{ "field": "hasGirlChildUnder10", "op": "eq", "value": true }]
+  },
+  {
+    "id": "atal-pension",
+    "name": "Atal Pension Yojana",
+    "nameHi": "अटल पेंशन योजना",
+    "category": "Pension",
+    "level": "Central",
+    "summary": "Guaranteed pension after 60 for workers in the unorganised sector.",
+    "summaryHi": "असंगठित क्षेत्र के श्रमिकों के लिए 60 वर्ष के बाद गारंटीशुदा पेंशन।",
+    "benefit": "Rs 1,000–5,000 per month after 60",
+    "benefitHi": "60 वर्ष के बाद ₹1,000–5,000 प्रति माह",
+    "applyUrl": "https://www.npscra.nsdl.co.in",
+    "sourceUrl": "https://www.npscra.nsdl.co.in",
+    "documents": ["aadhaar", "bank_passbook", "mobile"],
+    "rules": [
+      { "field": "age", "op": "gte", "value": 18 },
+      { "field": "age", "op": "lte", "value": 40 },
+      { "field": "hasPension", "op": "eq", "value": false },
+      { "field": "isIncomeTaxPayer", "op": "eq", "value": false }
+    ],
+    "note": "Entry age 18–40; not for income-tax payers or members of EPFO, ESIC or NPS.",
+    "noteHi": "प्रवेश आयु 18–40; आयकर दाताओं या EPFO, ESIC, NPS सदस्यों के लिए नहीं।"
+  },
+  {
+    "id": "mgnrega",
+    "name": "MGNREGA (Rural Employment Guarantee)",
+    "nameHi": "मनरेगा (ग्रामीण रोज़गार गारंटी)",
+    "category": "Employment",
+    "level": "Central",
+    "summary": "At least 100 days of guaranteed wage employment a year for rural adult members of a household.",
+    "summaryHi": "ग्रामीण वयस्क सदस्यों के लिए वर्ष में कम से कम 100 दिन का गारंटीशुदा रोज़गार।",
+    "benefit": "100 days of guaranteed wage work",
+    "benefitHi": "100 दिन का गारंटीशुदा रोज़गार",
+    "applyUrl": "https://nrega.nic.in",
+    "sourceUrl": "https://nrega.nic.in",
+    "documents": ["aadhaar", "address_proof", "bank_passbook", "passport_photo"],
+    "rules": [
+      { "field": "residence", "op": "eq", "value": "rural" },
+      { "field": "age", "op": "gte", "value": 18 }
+    ]
+  },
+  {
+    "id": "pm-mudra",
+    "name": "Pradhan Mantri MUDRA Yojana",
+    "nameHi": "प्रधानमंत्री मुद्रा योजना",
+    "category": "Business",
+    "level": "Central",
+    "summary": "Collateral-free loans for non-farm micro and small enterprises.",
+    "summaryHi": "गैर-कृषि सूक्ष्म और लघु उद्यमों के लिए बिना गारंटी ऋण।",
+    "benefit": "Loans up to Rs 20 lakh (Tarun Plus)",
+    "benefitHi": "₹20 लाख तक ऋण (तरुण प्लस)",
+    "applyUrl": "https://www.mudra.org.in",
+    "sourceUrl": "https://www.mudra.org.in",
+    "verifiedOn": "2026-12-22",
+    "documents": ["aadhaar", "bank_passbook", "business_proof"],
+    "rules": [
+      { "field": "wantsBusinessLoan", "op": "eq", "value": true },
+      { "field": "age", "op": "gte", "value": 18 }
+    ],
+    "note": "Tarun Plus (above Rs 10 lakh) is for borrowers who have repaid an earlier Tarun loan.",
+    "noteHi": "तरुण प्लस (₹10 लाख से अधिक) उन उधारकर्ताओं के लिए है जिन्होंने पहले तरुण ऋण चुकाया हो।"
+  },
+  {
+    "id": "pm-vishwakarma",
+    "name": "PM Vishwakarma",
+    "nameHi": "पीएम विश्वकर्मा",
+    "category": "Business",
+    "level": "Central",
+    "summary": "Skill training, toolkit incentive and collateral-free credit for traditional artisans and craftspeople.",
+    "summaryHi": "पारंपरिक कारीगरों और शिल्पकारों के लिए कौशल प्रशिक्षण, टूलकिट सहायता और बिना गारंटी ऋण।",
+    "benefit": "Training + toolkit incentive + loans up to Rs 3 lakh",
+    "benefitHi": "प्रशिक्षण + टूलकिट सहायता + ₹3 लाख तक ऋण",
+    "applyUrl": "https://pmvishwakarma.gov.in",
+    "sourceUrl": "https://pmvishwakarma.gov.in",
+    "documents": ["aadhaar", "bank_passbook", "mobile", "address_proof"],
+    "rules": [
+      { "field": "occupation", "op": "in", "value": ["artisan"] },
+      { "field": "age", "op": "gte", "value": 18 }
+    ],
+    "note": "Covers 18 listed traditional trades; only one member per family can enrol.",
+    "noteHi": "18 सूचीबद्ध पारंपरिक व्यवसाय शामिल हैं; परिवार से केवल एक सदस्य नामांकन कर सकता है।"
+  },
+  {
+    "id": "scholarship-post-matric",
+    "name": "Post-Matric Scholarship (SC/ST/OBC)",
+    "nameHi": "पोस्ट-मैट्रिक छात्रवृत्ति (SC/ST/OBC)",
+    "category": "Education",
+    "level": "Central",
+    "summary": "Financial assistance for students from SC/ST/OBC categories in post-matriculation courses.",
+    "summaryHi": "पोस्ट-मैट्रिकुलेशन पाठ्यक्रमों में SC/ST/OBC वर्ग के छात्रों को आर्थिक सहायता।",
+    "benefit": "Tuition and maintenance allowance",
+    "benefitHi": "शिक्षण शुल्क और भरण-पोषण भत्ता",
+    "applyUrl": "https://scholarships.gov.in",
+    "sourceUrl": "https://scholarships.gov.in",
+    "documents": ["aadhaar", "caste_certificate", "income_certificate", "marksheet", "bank_passbook"],
+    "rules": [
+      { "field": "isStudent", "op": "eq", "value": true },
+      { "field": "socialCategory", "op": "in", "value": ["sc", "st", "obc"] },
+      { "field": "annualIncome", "op": "lte", "value": 250000 }
+    ],
+    "note": "Income limits and amounts differ by category and state; confirm on the National Scholarship Portal.",
+    "noteHi": "आय सीमा और राशि वर्ग व राज्य के अनुसार भिन्न है; राष्ट्रीय छात्रवृत्ति पोर्टल पर पुष्टि करें।"
+  },
+  {
+    "id": "old-age-pension",
+    "name": "Indira Gandhi National Old Age Pension (IGNOAPS)",
+    "nameHi": "इंदिरा गांधी राष्ट्रीय वृद्धावस्था पेंशन (IGNOAPS)",
+    "category": "Pension",
+    "level": "Central",
+    "summary": "Monthly pension for people aged 60+ living below the poverty line.",
+    "summaryHi": "गरीबी रेखा से नीचे रहने वाले 60 वर्ष या अधिक आयु के लोगों के लिए मासिक पेंशन।",
+    "benefit": "Rs 200–500 per month (state top-ups may apply)",
+    "benefitHi": "₹200–500 प्रति माह (राज्य अतिरिक्त राशि दे सकते हैं)",
+    "applyUrl": "https://nsap.nic.in",
+    "sourceUrl": "https://nsap.nic.in",
+    "documents": ["aadhaar", "age_proof", "ration_card", "bank_passbook"],
+    "rules": [
+      { "field": "age", "op": "gte", "value": 60 },
+      { "field": "isBpl", "op": "eq", "value": true },
+      { "field": "hasPension", "op": "eq", "value": false }
+    ]
+  },
+  {
+    "id": "ujjwala",
+    "name": "PM Ujjwala Yojana",
+    "nameHi": "पीएम उज्ज्वला योजना",
+    "category": "Energy",
+    "level": "Central",
+    "summary": "Free LPG connection with first refill and stove for women from poor households.",
+    "summaryHi": "गरीब परिवारों की महिलाओं के लिए निःशुल्क एलपीजी कनेक्शन, पहला रिफिल और स्टोव।",
+    "benefit": "Free LPG connection",
+    "benefitHi": "निःशुल्क एलपीजी कनेक्शन",
+    "applyUrl": "https://www.pmuy.gov.in",
+    "sourceUrl": "https://www.pmuy.gov.in",
+    "documents": ["aadhaar", "ration_card", "bank_passbook", "address_proof"],
+    "rules": [
+      { "field": "gender", "op": "eq", "value": "female" },
+      { "field": "age", "op": "gte", "value": 18 },
+      { "field": "hasLpgConnection", "op": "eq", "value": false },
+      {
+        "any": [
+          { "field": "isBpl", "op": "eq", "value": true },
+          { "field": "annualIncome", "op": "lte", "value": 200000 }
+        ]
+      }
+    ],
+    "note": "Simplified: priority goes to poor households identified through SECC/ration-card data.",
+    "noteHi": "सरलीकृत: प्राथमिकता SECC/राशन कार्ड डेटा से चिह्नित गरीब परिवारों को दी जाती है।"
+  },
+  {
+    "id": "jan-dhan",
+    "name": "Pradhan Mantri Jan Dhan Yojana",
+    "nameHi": "प्रधानमंत्री जन धन योजना",
+    "category": "Finance",
+    "level": "Central",
+    "summary": "Zero-balance bank account with a RuPay card and accident insurance cover.",
+    "summaryHi": "रुपे कार्ड और दुर्घटना बीमा कवर के साथ ज़ीरो-बैलेंस बैंक खाता।",
+    "benefit": "Bank account + RuPay card + accident cover",
+    "benefitHi": "बैंक खाता + रुपे कार्ड + दुर्घटना बीमा",
+    "applyUrl": "https://pmjdy.gov.in",
+    "sourceUrl": "https://pmjdy.gov.in",
+    "documents": ["aadhaar", "address_proof", "passport_photo"],
+    "rules": [{ "field": "hasBankAccount", "op": "eq", "value": false }]
+  },
+  {
+    "id": "pm-garib-kalyan",
+    "name": "PM Garib Kalyan Anna Yojana",
+    "nameHi": "पीएम गरीब कल्याण अन्न योजना",
+    "category": "Food",
+    "level": "Central",
+    "summary": "Free foodgrains every month for households covered under the National Food Security Act.",
+    "summaryHi": "राष्ट्रीय खाद्य सुरक्षा अधिनियम के तहत आने वाले परिवारों के लिए हर महीने मुफ्त अनाज।",
+    "benefit": "Free foodgrains (5 kg per person per month)",
+    "benefitHi": "मुफ्त अनाज (5 किग्रा प्रति व्यक्ति प्रति माह)",
+    "applyUrl": "https://dfpd.gov.in",
+    "sourceUrl": "https://dfpd.gov.in",
+    "documents": ["ration_card", "aadhaar"],
+    "rules": [{ "field": "hasRationCard", "op": "eq", "value": true }]
+  },
+  {
+    "id": "pm-suraksha-bima",
+    "name": "PM Suraksha Bima Yojana",
+    "nameHi": "पीएम सुरक्षा बीमा योजना",
+    "category": "Insurance",
+    "level": "Central",
+    "summary": "Accidental death and disability insurance linked to your bank account.",
+    "summaryHi": "बैंक खाते से जुड़ा दुर्घटना मृत्यु और दिव्यांगता बीमा।",
+    "benefit": "Rs 2 lakh cover at Rs 20/year",
+    "benefitHi": "₹20/वर्ष में ₹2 लाख का कवर",
+    "applyUrl": "https://jansuraksha.gov.in",
+    "sourceUrl": "https://jansuraksha.gov.in",
+    "documents": ["aadhaar", "bank_passbook", "mobile"],
+    "rules": [
+      { "field": "age", "op": "gte", "value": 18 },
+      { "field": "age", "op": "lte", "value": 70 },
+      { "field": "hasBankAccount", "op": "eq", "value": true }
+    ]
+  },
+  {
+    "id": "pm-jeevan-jyoti",
+    "name": "PM Jeevan Jyoti Bima Yojana",
+    "nameHi": "पीएम जीवन ज्योति बीमा योजना",
+    "category": "Insurance",
+    "level": "Central",
+    "summary": "Life insurance cover linked to your bank account.",
+    "summaryHi": "बैंक खाते से जुड़ा जीवन बीमा कवर।",
+    "benefit": "Rs 2 lakh life cover at Rs 436/year",
+    "benefitHi": "₹436/वर्ष में ₹2 लाख का जीवन बीमा",
+    "applyUrl": "https://jansuraksha.gov.in",
+    "sourceUrl": "https://jansuraksha.gov.in",
+    "documents": ["aadhaar", "bank_passbook", "mobile"],
+    "rules": [
+      { "field": "age", "op": "gte", "value": 18 },
+      { "field": "age", "op": "lte", "value": 50 },
+      { "field": "hasBankAccount", "op": "eq", "value": true }
+    ]
+  },
+  {
+    "id": "pm-svanidhi",
+    "name": "PM SVANidhi (Street Vendor Loan)",
+    "nameHi": "पीएम स्वनिधि (स्ट्रीट वेंडर ऋण)",
+    "category": "Business",
+    "level": "Central",
+    "summary": "Collateral-free working capital loans with interest subsidy for street vendors.",
+    "summaryHi": "स्ट्रीट वेंडरों के लिए ब्याज सब्सिडी सहित बिना गारंटी कार्यशील पूंजी ऋण।",
+    "benefit": "Loans up to Rs 50,000 with interest subsidy",
+    "benefitHi": "ब्याज सब्सिडी के साथ ₹50,000 तक ऋण",
+    "applyUrl": "https://pmsvanidhi.mohua.gov.in",
+    "sourceUrl": "https://pmsvanidhi.mohua.gov.in",
+    "verifiedOn": "2026-12-22",
+    "documents": ["aadhaar", "bank_passbook", "vending_certificate", "address_proof"],
+    "rules": [
+      { "field": "occupation", "op": "in", "value": ["streetVendor"] },
+      { "field": "age", "op": "gte", "value": 18 }
+    ],
+    "note": "Requires a Certificate of Vending or a Letter of Recommendation from the local body.",
+    "noteHi": "स्थानीय निकाय से वेंडिंग प्रमाण पत्र या सिफारिश पत्र आवश्यक है।"
+  },
+  {
+    "id": "pm-sym",
+    "name": "PM Shram Yogi Maandhan (PM-SYM)",
+    "nameHi": "पीएम श्रम योगी मानधन (PM-SYM)",
+    "category": "Pension",
+    "level": "Central",
+    "summary": "Voluntary pension scheme for unorganised-sector workers with monthly income up to Rs 15,000.",
+    "summaryHi": "₹15,000 तक मासिक आय वाले असंगठित क्षेत्र के श्रमिकों के लिए स्वैच्छिक पेंशन योजना।",
+    "benefit": "Assured Rs 3,000/month pension after 60",
+    "benefitHi": "60 वर्ष के बाद ₹3,000/माह की गारंटीशुदा पेंशन",
+    "applyUrl": "https://maandhan.in",
+    "sourceUrl": "https://maandhan.in",
+    "verifiedOn": "2026-12-22",
+    "documents": ["aadhaar", "bank_passbook", "mobile"],
+    "rules": [
+      { "field": "age", "op": "gte", "value": 18 },
+      { "field": "age", "op": "lte", "value": 40 },
+      { "field": "isUnorganisedWorker", "op": "eq", "value": true },
+      { "field": "annualIncome", "op": "lte", "value": 180000 },
+      { "field": "isIncomeTaxPayer", "op": "eq", "value": false },
+      { "field": "hasPension", "op": "eq", "value": false }
+    ]
+  },
+  {
+    "id": "pm-kmy",
+    "name": "PM Kisan Maandhan (PM-KMY)",
+    "nameHi": "पीएम किसान मानधन (PM-KMY)",
+    "category": "Pension",
+    "level": "Central",
+    "summary": "Voluntary pension scheme for small and marginal farmers with up to 2 hectares of land.",
+    "summaryHi": "2 हेक्टेयर तक भूमि वाले लघु और सीमांत किसानों के लिए स्वैच्छिक पेंशन योजना।",
+    "benefit": "Assured Rs 3,000/month pension after 60",
+    "benefitHi": "60 वर्ष के बाद ₹3,000/माह की गारंटीशुदा पेंशन",
+    "applyUrl": "https://maandhan.in",
+    "sourceUrl": "https://maandhan.in",
+    "verifiedOn": "2026-12-22",
+    "documents": ["aadhaar", "land_records", "bank_passbook", "mobile"],
+    "rules": [
+      { "field": "age", "op": "gte", "value": 18 },
+      { "field": "age", "op": "lte", "value": 40 },
+      { "field": "landHolding", "op": "eq", "value": "upTo2ha" },
+      { "field": "hasPension", "op": "eq", "value": false },
+      { "field": "isIncomeTaxPayer", "op": "eq", "value": false }
+    ]
+  },
+  {
+    "id": "ignwps",
+    "name": "Indira Gandhi National Widow Pension (IGNWPS)",
+    "nameHi": "इंदिरा गांधी राष्ट्रीय विधवा पेंशन (IGNWPS)",
+    "category": "Pension",
+    "level": "Central",
+    "summary": "Monthly pension for widows aged 40–79 living below the poverty line.",
+    "summaryHi": "गरीबी रेखा से नीचे रहने वाली 40–79 वर्ष की विधवाओं के लिए मासिक पेंशन।",
+    "benefit": "Rs 300 per month (Rs 500 after 80)",
+    "benefitHi": "₹300 प्रति माह (80 के बाद ₹500)",
+    "applyUrl": "https://nsap.nic.in",
+    "sourceUrl": "https://nsap.nic.in",
+    "verifiedOn": "2026-12-22",
+    "documents": ["aadhaar", "age_proof", "ration_card", "bank_passbook", "death_certificate"],
+    "rules": [
+      { "field": "gender", "op": "eq", "value": "female" },
+      { "field": "isWidow", "op": "eq", "value": true },
+      { "field": "age", "op": "gte", "value": 40 },
+      { "field": "age", "op": "lte", "value": 79 },
+      { "field": "isBpl", "op": "eq", "value": true },
+      { "field": "hasPension", "op": "eq", "value": false }
+    ]
+  },
+  {
+    "id": "igndps",
+    "name": "Indira Gandhi National Disability Pension (IGNDPS)",
+    "nameHi": "इंदिरा गांधी राष्ट्रीय दिव्यांगजन पेंशन (IGNDPS)",
+    "category": "Pension",
+    "level": "Central",
+    "summary": "Monthly pension for people aged 18–79 with 80% or more disability, living below the poverty line.",
+    "summaryHi": "गरीबी रेखा से नीचे रहने वाले 80% या अधिक दिव्यांगता वाले 18–79 वर्ष के लोगों के लिए मासिक पेंशन।",
+    "benefit": "Rs 300 per month (state top-ups may apply)",
+    "benefitHi": "₹300 प्रति माह (राज्य अतिरिक्त राशि दे सकते हैं)",
+    "applyUrl": "https://nsap.nic.in",
+    "sourceUrl": "https://nsap.nic.in",
+    "documents": ["aadhaar", "disability_certificate", "ration_card", "bank_passbook"],
+    "rules": [
+      { "field": "hasSevereDisability", "op": "eq", "value": true },
+      { "field": "age", "op": "gte", "value": 18 },
+      { "field": "age", "op": "lte", "value": 79 },
+      { "field": "isBpl", "op": "eq", "value": true },
+      { "field": "hasPension", "op": "eq", "value": false }
+    ]
+  },
+  {
+    "id": "pm-fasal-bima",
+    "name": "PM Fasal Bima Yojana (Crop Insurance)",
+    "nameHi": "पीएम फसल बीमा योजना",
+    "category": "Agriculture",
+    "level": "Central",
+    "summary": "Crop insurance against yield losses from natural calamities, pests and diseases.",
+    "summaryHi": "प्राकृतिक आपदाओं, कीटों और रोगों से फसल हानि पर बीमा।",
+    "benefit": "Low-premium crop insurance",
+    "benefitHi": "कम प्रीमियम वाला फसल बीमा",
+    "applyUrl": "https://pmfby.gov.in",
+    "sourceUrl": "https://pmfby.gov.in",
+    "documents": ["aadhaar", "land_records", "bank_passbook"],
+    "rules": [
+      { "field": "occupation", "op": "in", "value": ["farmer"] },
+      { "field": "age", "op": "gte", "value": 18 }
+    ],
+    "note": "Owner-farmers as well as tenant and sharecropper farmers can enrol for notified crops.",
+    "noteHi": "अधिसूचित फसलों के लिए भूमिधारक, किरायेदार और बटाईदार किसान नामांकन कर सकते हैं।"
+  },
+  {
+    "id": "pmkvy",
+    "name": "PM Kaushal Vikas Yojana (PMKVY 4.0)",
+    "nameHi": "पीएम कौशल विकास योजना (PMKVY 4.0)",
+    "category": "Employment",
+    "level": "Central",
+    "summary": "Free short-term skill training, certification and placement support for young people.",
+    "summaryHi": "युवाओं के लिए निःशुल्क अल्पकालिक कौशल प्रशिक्षण, प्रमाणन और रोज़गार सहायता।",
+    "benefit": "Free skill training + certification",
+    "benefitHi": "निःशुल्क कौशल प्रशिक्षण + प्रमाणन",
+    "applyUrl": "https://www.pmkvyofficial.org",
+    "sourceUrl": "https://www.pmkvyofficial.org",
+    "verifiedOn": "2026-12-22",
+    "documents": ["aadhaar", "bank_passbook", "marksheet"],
+    "rules": [
+      { "field": "wantsSkillTraining", "op": "eq", "value": true },
+      { "field": "age", "op": "gte", "value": 15 },
+      { "field": "age", "op": "lte", "value": 45 }
+    ],
+    "note": "Targets school/college dropouts and unemployed youth aged 15–45.",
+    "noteHi": "15–45 वर्ष के स्कूल/कॉलेज छोड़ चुके और बेरोज़गार युवाओं के लिए।"
+  },
+  {
+    "id": "stand-up-india",
+    "name": "Stand Up India",
+    "nameHi": "स्टैंड अप इंडिया",
+    "category": "Business",
+    "level": "Central",
+    "summary": "Bank loans for new enterprises by women and SC/ST entrepreneurs.",
+    "summaryHi": "महिलाओं और SC/ST उद्यमियों के नए उद्यमों के लिए बैंक ऋण।",
+    "benefit": "Loans of Rs 10 lakh to Rs 1 crore",
+    "benefitHi": "₹10 लाख से ₹1 करोड़ तक ऋण",
+    "applyUrl": "https://www.standupmitra.in",
+    "sourceUrl": "https://www.standupmitra.in",
+    "documents": ["aadhaar", "bank_passbook", "business_plan", "caste_certificate"],
+    "rules": [
+      {
+        "any": [
+          { "field": "gender", "op": "eq", "value": "female" },
+          { "field": "socialCategory", "op": "in", "value": ["sc", "st"] }
+        ]
+      },
+      { "field": "age", "op": "gte", "value": 18 },
+      { "field": "wantsBusinessLoan", "op": "eq", "value": true }
+    ],
+    "note": "For new (greenfield) enterprises; at least one borrower must be a woman or SC/ST.",
+    "noteHi": "नए (ग्रीनफील्ड) उद्यमों के लिए; कम से कम एक उधारकर्ता महिला या SC/ST होना चाहिए।"
+  },
+  {
+    "id": "pmegp",
+    "name": "PM Employment Generation Programme (PMEGP)",
+    "nameHi": "प्रधानमंत्री रोज़गार सृजन कार्यक्रम (PMEGP)",
+    "category": "Business",
+    "level": "Central",
+    "summary": "Subsidy and bank credit to set up new micro-enterprises.",
+    "summaryHi": "नए सूक्ष्म उद्यम शुरू करने के लिए सब्सिडी और बैंक ऋण।",
+    "benefit": "Subsidy up to 35% of project cost; loans up to Rs 50 lakh",
+    "benefitHi": "परियोजना लागत पर 35% तक सब्सिडी; ₹50 लाख तक ऋण",
+    "applyUrl": "https://www.kviconline.gov.in",
+    "sourceUrl": "https://www.kviconline.gov.in",
+    "documents": ["aadhaar", "bank_passbook", "business_plan", "marksheet", "caste_certificate"],
+    "rules": [
+      { "field": "wantsBusinessLoan", "op": "eq", "value": true },
+      { "field": "age", "op": "gte", "value": 18 },
+      { "field": "isStudent", "op": "eq", "value": false }
+    ],
+    "note": "Simplified: education and training requirements vary by project size; higher subsidy for SC/ST, women and other special categories.",
+    "noteHi": "सरलीकृत: परियोजना के आकार के अनुसार शिक्षा व प्रशिक्षण आवश्यकताएँ भिन्न हैं; SC/ST, महिलाओं आदि के लिए अधिक सब्सिडी।"
+  },
+  {
+    "id": "pm-kusum",
+    "name": "PM-KUSUM (Solar for Farmers)",
+    "nameHi": "पीएम-कुसुम (किसानों के लिए सौर ऊर्जा)",
+    "category": "Energy",
+    "level": "Central",
+    "summary": "Subsidised solar pumps and grid-connected solar power for farmers.",
+    "summaryHi": "किसानों के लिए सब्सिडी वाले सौर पंप और ग्रिड से जुड़ी सौर ऊर्जा।",
+    "benefit": "Subsidy for solar pumps and solar plants",
+    "benefitHi": "सौर पंप और सौर संयंत्रों पर सब्सिडी",
+    "applyUrl": "https://pmkusum.mnre.gov.in",
+    "sourceUrl": "https://pmkusum.mnre.gov.in",
+    "documents": ["aadhaar", "land_records", "bank_passbook", "electricity_bill"],
+    "rules": [
+      { "field": "occupation", "op": "in", "value": ["farmer"] },
+      { "field": "landHolding", "op": "in", "value": ["upTo2ha", "moreThan2ha"] }
+    ]
+  }
+]

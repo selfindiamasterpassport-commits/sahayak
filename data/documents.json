@@ -1,0 +1,21 @@
+[
+  { "id": "aadhaar", "en": "Aadhaar card", "hi": "आधार कार्ड" },
+  { "id": "bank_passbook", "en": "Bank passbook / account details", "hi": "बैंक पासबुक / खाता विवरण" },
+  { "id": "ration_card", "en": "Ration card", "hi": "राशन कार्ड" },
+  { "id": "income_certificate", "en": "Income certificate", "hi": "आय प्रमाण पत्र" },
+  { "id": "caste_certificate", "en": "Caste certificate (if applicable)", "hi": "जाति प्रमाण पत्र (यदि लागू हो)" },
+  { "id": "address_proof", "en": "Address proof", "hi": "पते का प्रमाण" },
+  { "id": "age_proof", "en": "Age proof (birth certificate / school certificate)", "hi": "आयु प्रमाण (जन्म प्रमाण पत्र / स्कूल प्रमाण पत्र)" },
+  { "id": "birth_certificate", "en": "Birth certificate of the child", "hi": "बालिका का जन्म प्रमाण पत्र" },
+  { "id": "land_records", "en": "Land records (khasra / khatauni)", "hi": "भूमि अभिलेख (खसरा / खतौनी)" },
+  { "id": "passport_photo", "en": "Passport-size photograph", "hi": "पासपोर्ट आकार का फोटो" },
+  { "id": "mobile", "en": "Mobile number linked to Aadhaar/bank", "hi": "आधार/बैंक से जुड़ा मोबाइल नंबर" },
+  { "id": "marksheet", "en": "Last marksheet / education certificate", "hi": "पिछली मार्कशीट / शिक्षा प्रमाण पत्र" },
+  { "id": "disability_certificate", "en": "Disability certificate (80% or more)", "hi": "दिव्यांगता प्रमाण पत्र (80% या अधिक)" },
+  { "id": "death_certificate", "en": "Death certificate of spouse", "hi": "पति/पत्नी का मृत्यु प्रमाण पत्र" },
+  { "id": "vending_certificate", "en": "Certificate of Vending / Letter of Recommendation", "hi": "वेंडिंग प्रमाण पत्र / सिफारिश पत्र" },
+  { "id": "business_proof", "en": "Proof of business / Udyam registration", "hi": "व्यवसाय का प्रमाण / उद्यम पंजीकरण" },
+  { "id": "business_plan", "en": "Business plan / project report", "hi": "व्यवसाय योजना / परियोजना रिपोर्ट" },
+  { "id": "electricity_bill", "en": "Latest electricity bill", "hi": "नवीनतम बिजली बिल" },
+  { "id": "job_card", "en": "MGNREGA job card (if you have one)", "hi": "मनरेगा जॉब कार्ड (यदि हो)" }
+]

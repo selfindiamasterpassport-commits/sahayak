@@ -1,0 +1,23 @@
+{
+  "age": 72,
+  "gender": "male",
+  "residence": "urban",
+  "socialCategory": "general",
+  "isStudent": false,
+  "occupation": "retired",
+  "annualIncome": 400000,
+  "landHolding": "none",
+  "isUnorganisedWorker": false,
+  "wantsBusinessLoan": false,
+  "wantsSkillTraining": false,
+  "isIncomeTaxPayer": false,
+  "isBpl": false,
+  "hasRationCard": false,
+  "ownsPuccaHouse": true,
+  "hasGirlChildUnder10": false,
+  "isWidow": false,
+  "hasSevereDisability": false,
+  "hasBankAccount": true,
+  "hasPension": true,
+  "hasLpgConnection": true
+}

@@ -1,0 +1,192 @@
+{
+  "sections": [
+    {
+      "id": "about",
+      "title": { "en": "About you", "hi": "आपके बारे में" },
+      "questions": [
+        {
+          "name": "age",
+          "type": "number",
+          "label": { "en": "Your age (in years)", "hi": "आपकी उम्र (वर्षों में)" },
+          "fact": { "en": "Age", "hi": "आयु" },
+          "placeholder": "e.g. 34",
+          "min": 0,
+          "max": 120
+        },
+        {
+          "name": "gender",
+          "type": "select",
+          "label": { "en": "Gender", "hi": "लिंग" },
+          "fact": { "en": "Gender", "hi": "लिंग" },
+          "options": [
+            { "value": "male", "label": { "en": "Male", "hi": "पुरुष" } },
+            { "value": "female", "label": { "en": "Female", "hi": "महिला" } },
+            { "value": "other", "label": { "en": "Other", "hi": "अन्य" } }
+          ]
+        },
+        {
+          "name": "residence",
+          "type": "select",
+          "label": { "en": "Where you live", "hi": "आप कहाँ रहते हैं" },
+          "fact": { "en": "Residence", "hi": "निवास" },
+          "options": [
+            { "value": "rural", "label": { "en": "Rural (village)", "hi": "ग्रामीण (गाँव)" } },
+            { "value": "urban", "label": { "en": "Urban (town/city)", "hi": "शहरी (कस्बा/शहर)" } }
+          ]
+        },
+        {
+          "name": "socialCategory",
+          "type": "select",
+          "label": { "en": "Social category", "hi": "सामाजिक वर्ग" },
+          "fact": { "en": "Social category", "hi": "सामाजिक वर्ग" },
+          "options": [
+            { "value": "general", "label": { "en": "General", "hi": "सामान्य" } },
+            { "value": "sc", "label": { "en": "Scheduled Caste (SC)", "hi": "अनुसूचित जाति (SC)" } },
+            { "value": "st", "label": { "en": "Scheduled Tribe (ST)", "hi": "अनुसूचित जनजाति (ST)" } },
+            { "value": "obc", "label": { "en": "Other Backward Class (OBC)", "hi": "अन्य पिछड़ा वर्ग (OBC)" } }
+          ]
+        },
+        {
+          "name": "isStudent",
+          "type": "bool",
+          "label": { "en": "Are you currently a student?", "hi": "क्या आप अभी छात्र/छात्रा हैं?" },
+          "fact": { "en": "Student", "hi": "छात्र" }
+        }
+      ]
+    },
+    {
+      "id": "work",
+      "title": { "en": "Work and money", "hi": "काम और पैसा" },
+      "questions": [
+        {
+          "name": "occupation",
+          "type": "select",
+          "label": { "en": "Main occupation", "hi": "मुख्य व्यवसाय" },
+          "fact": { "en": "Occupation", "hi": "व्यवसाय" },
+          "options": [
+            { "value": "farmer", "label": { "en": "Farmer", "hi": "किसान" } },
+            { "value": "labourer", "label": { "en": "Daily-wage labourer", "hi": "दैनिक मज़दूर" } },
+            { "value": "artisan", "label": { "en": "Artisan / craftsperson (carpenter, potter, tailor, weaver…)", "hi": "कारीगर / शिल्पकार (बढ़ई, कुम्हार, दर्जी, बुनकर…)" } },
+            { "value": "streetVendor", "label": { "en": "Street vendor", "hi": "स्ट्रीट वेंडर (फुटपाथ विक्रेता)" } },
+            { "value": "shopkeeper", "label": { "en": "Shopkeeper / self-employed", "hi": "दुकानदार / स्वरोज़गार" } },
+            { "value": "privateJob", "label": { "en": "Private job", "hi": "निजी नौकरी" } },
+            { "value": "governmentJob", "label": { "en": "Government job", "hi": "सरकारी नौकरी" } },
+            { "value": "homemaker", "label": { "en": "Homemaker", "hi": "गृहिणी" } },
+            { "value": "unemployed", "label": { "en": "Unemployed", "hi": "बेरोज़गार" } },
+            { "value": "retired", "label": { "en": "Retired", "hi": "सेवानिवृत्त" } },
+            { "value": "other", "label": { "en": "Other", "hi": "अन्य" } }
+          ]
+        },
+        {
+          "name": "annualIncome",
+          "type": "number",
+          "label": { "en": "Annual household income (Rs)", "hi": "वार्षिक पारिवारिक आय (रुपये)" },
+          "fact": { "en": "Annual household income", "hi": "वार्षिक पारिवारिक आय" },
+          "placeholder": "e.g. 180000",
+          "min": 0
+        },
+        {
+          "name": "landHolding",
+          "type": "select",
+          "label": { "en": "Cultivable land owned by the family", "hi": "परिवार के पास कृषि योग्य भूमि" },
+          "fact": { "en": "Cultivable land", "hi": "कृषि योग्य भूमि" },
+          "options": [
+            { "value": "none", "label": { "en": "No land", "hi": "कोई भूमि नहीं" } },
+            { "value": "upTo2ha", "label": { "en": "Up to 2 hectares (about 5 acres)", "hi": "2 हेक्टेयर तक (लगभग 5 एकड़)" } },
+            { "value": "moreThan2ha", "label": { "en": "More than 2 hectares", "hi": "2 हेक्टेयर से अधिक" } }
+          ]
+        },
+        {
+          "name": "isUnorganisedWorker",
+          "type": "bool",
+          "label": { "en": "Do you work in the unorganised sector (no PF/ESI)?", "hi": "क्या आप असंगठित क्षेत्र में काम करते हैं (PF/ESI नहीं)?" },
+          "fact": { "en": "Unorganised-sector worker", "hi": "असंगठित क्षेत्र का श्रमिक" }
+        },
+        {
+          "name": "wantsBusinessLoan",
+          "type": "bool",
+          "label": { "en": "Are you looking for a loan to start or grow a business?", "hi": "क्या आप व्यवसाय शुरू करने या बढ़ाने के लिए ऋण चाहते हैं?" },
+          "fact": { "en": "Wants a business loan", "hi": "व्यावसायिक ऋण की ज़रूरत" }
+        },
+        {
+          "name": "wantsSkillTraining",
+          "type": "bool",
+          "label": { "en": "Are you interested in free skill training?", "hi": "क्या आप निःशुल्क कौशल प्रशिक्षण में रुचि रखते हैं?" },
+          "fact": { "en": "Wants skill training", "hi": "कौशल प्रशिक्षण की इच्छा" }
+        },
+        {
+          "name": "isIncomeTaxPayer",
+          "type": "bool",
+          "label": { "en": "Do you pay income tax?", "hi": "क्या आप आयकर भरते हैं?" },
+          "fact": { "en": "Pays income tax", "hi": "आयकर दाता" }
+        }
+      ]
+    },
+    {
+      "id": "household",
+      "title": { "en": "Household", "hi": "परिवार" },
+      "questions": [
+        {
+          "name": "isBpl",
+          "type": "bool",
+          "label": { "en": "Is your household below the poverty line (BPL/Antyodaya)?", "hi": "क्या आपका परिवार गरीबी रेखा से नीचे है (BPL/अंत्योदय)?" },
+          "fact": { "en": "Below poverty line", "hi": "गरीबी रेखा से नीचे" }
+        },
+        {
+          "name": "hasRationCard",
+          "type": "bool",
+          "label": { "en": "Do you have a ration card?", "hi": "क्या आपके पास राशन कार्ड है?" },
+          "fact": { "en": "Ration card", "hi": "राशन कार्ड" }
+        },
+        {
+          "name": "ownsPuccaHouse",
+          "type": "bool",
+          "label": { "en": "Do you own a pucca (permanent) house?", "hi": "क्या आपके पास पक्का मकान है?" },
+          "fact": { "en": "Owns a pucca house", "hi": "पक्का मकान" }
+        },
+        {
+          "name": "hasGirlChildUnder10",
+          "type": "bool",
+          "label": { "en": "Is there a girl child under 10 in the family?", "hi": "क्या परिवार में 10 वर्ष से कम की बालिका है?" },
+          "fact": { "en": "Girl child under 10", "hi": "10 वर्ष से कम की बालिका" }
+        },
+        {
+          "name": "isWidow",
+          "type": "bool",
+          "label": { "en": "Are you widowed?", "hi": "क्या आप विधवा हैं?" },
+          "fact": { "en": "Widowed", "hi": "विधवा" }
+        },
+        {
+          "name": "hasSevereDisability",
+          "type": "bool",
+          "label": { "en": "Do you have a disability certificate of 80% or more?", "hi": "क्या आपके पास 80% या अधिक दिव्यांगता का प्रमाण पत्र है?" },
+          "fact": { "en": "80%+ disability", "hi": "80%+ दिव्यांगता" }
+        }
+      ]
+    },
+    {
+      "id": "coverage",
+      "title": { "en": "Bank, cover and pension", "hi": "बैंक, बीमा और पेंशन" },
+      "questions": [
+        {
+          "name": "hasBankAccount",
+          "type": "bool",
+          "label": { "en": "Do you have a bank account?", "hi": "क्या आपका बैंक खाता है?" },
+          "fact": { "en": "Bank account", "hi": "बैंक खाता" }
+        },
+        {
+          "name": "hasPension",
+          "type": "bool",
+          "label": { "en": "Do you already receive a pension?", "hi": "क्या आपको पहले से पेंशन मिल रही है?" },
+          "fact": { "en": "Receives a pension", "hi": "पेंशन प्राप्ति" }
+        },
+        {
+          "name": "hasLpgConnection",
+          "type": "bool",
+          "label": { "en": "Does your household have an LPG connection?", "hi": "क्या घर में एलपीजी कनेक्शन है?" },
+          "fact": { "en": "LPG connection", "hi": "एलपीजी कनेक्शन" }
+        }
+      ]
+    }
+  ]
+}

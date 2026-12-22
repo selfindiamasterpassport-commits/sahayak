@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sahayak — Find welfare schemes you qualify for</title>
+<meta name="description" content="Sahayak helps you find Indian welfare schemes you qualify for, with the exact conditions you meet. Works offline. Free and private.">
+<meta name="theme-color" content="#1f6b4a">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="manifest" href="./manifest.webmanifest">
+<style>{{STYLES}}</style>
+</head>
+<body>
+<a class="skip-link" href="#form">Skip to questions</a>
+
+<header class="topbar">
+  <div class="page topbar-inner">
+    <div class="brand">
+      <svg class="logo" viewBox="0 0 512 512" aria-hidden="true" focusable="false">
+        <rect width="512" height="512" rx="112" fill="#1f6b4a"/>
+        <circle cx="256" cy="200" r="70" fill="#f4c35a"/>
+        <path d="M92 322c54-34 109-50 164-50s110 16 164 50v58c-54-34-109-50-164-50s-110 16-164 50z" fill="#ffffff"/>
+        <path d="M256 272c-26 22-40 46-40 72h80c0-26-14-50-40-72z" fill="#e2efe8"/>
+      </svg>
+      <div>
+        <h1>Sahayak</h1>
+        <p class="tagline" id="tagline"></p>
+      </div>
+    </div>
+    <div class="top-actions">
+      <a class="count-chip" id="countChip" href="#results" hidden></a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" id="langEn" lang="en" aria-pressed="true">English</button>
+        <button type="button" id="langHi" lang="hi" aria-pressed="false">हिंदी</button>
+      </div>
+      <button type="button" id="printBtn" class="btn btn-ghost"></button>
+      <button type="button" id="shareBtn" class="btn btn-ghost"></button>
+    </div>
+  </div>
+</header>
+
+<main class="page">
+  <p class="intro" id="intro"></p>
+  <div class="layout">
+    <section class="form-col" aria-label="Questions">
+      <form id="form" novalidate></form>
+      <div class="form-foot">
+        <p class="privacy" id="privacy"></p>
+        <button type="button" id="resetBtn" class="btn btn-link"></button>
+      </div>
+    </section>
+    <section id="results" class="results-col" aria-live="polite" aria-atomic="false" tabindex="-1"></section>
+  </div>
+  <footer class="site-footer">
+    <p id="footerNote"></p>
+    <p id="footerCredit"></p>
+  </footer>
+</main>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script type="application/json" id="schemes-data">{{SCHEMES}}</script>
+<script type="application/json" id="questions-data">{{QUESTIONS}}</script>
+<script type="application/json" id="documents-data">{{DOCUMENTS}}</script>
+<script type="module">{{SCRIPT}}</script>
+</body>
+</html>
